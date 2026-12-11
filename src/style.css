@@ -282,3 +282,37 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
   .project-copy h2{font-size:26px}
   .project-facts{gap:22px;margin-top:15px}
 }
+
+
+/* Branded first-screen layout with the supplied project image. */
+.auth-layout{
+  width:min(1050px,100%);
+  display:grid;
+  grid-template-columns:minmax(0,1.3fr) minmax(300px,.8fr);
+  align-items:stretch;
+  gap:18px;
+}
+.auth-project{min-width:0;display:flex;align-items:stretch}
+.auth-project .project-feature{
+  width:100%;
+  height:100%;
+  margin:0;
+  grid-template-columns:minmax(0,42%) minmax(0,58%);
+}
+.auth-project .project-visual{min-height:290px}
+.auth-project .project-visual img{min-height:290px}
+.auth-project .project-copy{padding:22px 23px}
+.auth-project .project-copy h2{font-size:27px}
+.auth-project .project-copy p{font-size:12px;line-height:1.65}
+.auth-project .project-location{font-size:9px;letter-spacing:.12em}
+.auth-project .project-facts{gap:15px;margin-top:13px;padding-top:11px}
+.auth-layout .login{width:100%;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+@media(max-width:760px){
+  .setup{align-items:start;padding:18px 14px}
+  .auth-layout{grid-template-columns:minmax(0,1fr);max-width:520px;gap:14px}
+  .auth-project .project-feature{grid-template-columns:minmax(0,1fr)}
+  .auth-project .project-visual{min-height:0;aspect-ratio:4/3}
+  .auth-project .project-visual img{min-height:0;height:100%;aspect-ratio:4/3}
+  .auth-project .project-copy{padding:21px}
+  .auth-layout .login{padding:22px}
+}
