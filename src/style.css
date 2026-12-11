@@ -780,3 +780,54 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
     max-width:100%!important;box-sizing:border-box!important;
   }
 }
+
+
+/* Compact mobile unit header: unit, floor and type share one row.
+   Advisor assignment UI is hidden on phones only; its JSX and logic remain available. */
+.unit-mobile-meta{display:none}
+@media screen and (max-width:760px){
+ .workspace-main .inventory-table tbody tr td.apartment-cell{
+   display:grid!important;
+   grid-template-columns:minmax(74px,.72fr) minmax(0,1.28fr)!important;
+   grid-template-rows:auto auto!important;
+   align-items:center!important;
+   column-gap:12px!important;
+   row-gap:0!important;
+   min-height:58px!important;
+   padding:4px 2px 10px!important;
+ }
+ .workspace-main .inventory-table tbody tr td.apartment-cell:before{
+   grid-column:1/-1!important;
+   grid-row:1!important;
+   margin-bottom:4px!important;
+ }
+ .workspace-main .inventory-table tbody tr td.apartment-cell>b{
+   grid-column:1!important;grid-row:2!important;
+   align-self:center!important;font-size:20px!important;
+ }
+ .workspace-main .inventory-table tbody tr td.apartment-cell .unit-mobile-meta{
+   display:grid!important;grid-column:2!important;grid-row:2!important;
+   grid-template-columns:repeat(2,minmax(0,1fr))!important;
+   gap:8px!important;min-width:0!important;
+ }
+ .workspace-main .unit-mobile-meta span{
+   display:flex!important;flex-direction:column!important;
+   min-width:0!important;color:#e8e5dc!important;
+   font-size:12px!important;line-height:1.25!important;
+   overflow-wrap:anywhere!important;
+ }
+ .workspace-main .unit-mobile-meta small{
+   display:block!important;margin-bottom:3px!important;
+   color:#a9b5ad!important;font-size:9px!important;
+   font-weight:800!important;letter-spacing:.06em!important;
+ }
+ .workspace-main .inventory-table tbody tr td.floor-cell,
+ .workspace-main .inventory-table tbody tr td.type-cell,
+ .workspace-main .inventory-table tbody tr td.assign-cell{
+   display:none!important;
+ }
+ .workspace-main .inventory-table tbody tr td.net-cell,
+ .workspace-main .inventory-table tbody tr td.gross-cell{padding-top:1px!important;padding-bottom:1px!important}
+ .workspace-main .inventory-table tbody tr td.price-cell{margin-top:0!important}
+ .workspace-main .inventory-table tbody tr td.status-cell{margin-top:0!important}
+}
