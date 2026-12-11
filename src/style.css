@@ -117,6 +117,8 @@ main{width:min(1320px,100%);margin:0 auto;padding:29px 22px 52px}
 .section-title{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .section-title h2{margin:0 0 14px}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.owner-toggle{flex:0 0 auto;padding:8px 11px;border:1px solid rgba(196,168,115,.42);border-radius:8px;background:rgba(196,168,115,.08);color:#d8c398;font-size:11px;line-height:1.2;box-shadow:none;white-space:nowrap;}
+.owner-toggle.active{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#171b19;border-color:transparent;}
 .toolbar input{flex:1;min-width:210px}
 .toolbar input,.toolbar select,input,td select,.request-modal textarea{
   color:var(--text);
