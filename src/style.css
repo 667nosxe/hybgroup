@@ -649,3 +649,73 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
     flex:0 0 22px;
   }
 }
+
+
+/* Mobile inventory cards: explicit labels, no clipped columns or sideways scrolling. */
+@media(max-width:760px){
+ .inventory-tablewrap{overflow:visible!important}
+ .inventory-table{width:100%!important;min-width:0!important;table-layout:fixed}
+ .inventory-table tbody{display:grid;gap:10px}
+ .inventory-table tbody tr{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px 10px;
+  padding:13px;
+  border:1px solid #3a4846;
+  border-radius:12px;
+  background:#172120;
+  box-shadow:0 5px 14px rgba(0,0,0,.12);
+ }
+ .inventory-table tbody td{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-width:0;
+  padding:3px 2px;
+  border:0;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  font-size:13px;
+  line-height:1.35;
+ }
+ .inventory-table tbody td::before{
+  content:attr(data-label);
+  display:block;
+  margin-bottom:5px;
+  color:#a9b5ad;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+ }
+ .inventory-table tbody .apartment-cell{
+  grid-column:1/-1;
+  align-items:flex-start;
+  padding:1px 2px 8px;
+  border-bottom:1px solid #34413e;
+ }
+ .inventory-table tbody .apartment-cell::before{content:"DAİRE"}
+ .inventory-table tbody .apartment-cell b{font-size:19px;color:#f2e9d7}
+ .inventory-table tbody .owner-name-cell{grid-column:1/-1}
+ .inventory-table tbody .floor-cell,
+ .inventory-table tbody .type-cell,
+ .inventory-table tbody .net-cell,
+ .inventory-table tbody .gross-cell{grid-column:span 1}
+ .inventory-table tbody .net-cell,
+ .inventory-table tbody .gross-cell{color:#f0dfbd;font-size:15px;font-weight:800}
+ .inventory-table tbody .price-cell{grid-column:1/-1;min-width:0;padding:9px 10px;border-radius:8px;background:rgba(199,165,106,.09);font-size:15px}
+ .inventory-table tbody .status-cell,
+ .inventory-table tbody .assign-cell,
+ .inventory-table tbody .action-cell{grid-column:1/-1;align-items:stretch}
+ .inventory-table tbody .status-cell select,
+ .inventory-table tbody .assign-cell select,
+ .inventory-table tbody .action-cell button{width:100%;max-width:none;min-width:0}
+ .inventory-table tbody .status-cell select,
+ .inventory-table tbody .assign-cell select{font-size:13px;padding:10px}
+}
+@media(max-width:390px){
+ .inventory-table tbody tr{padding:11px;gap:7px 8px}
+ .inventory-table tbody td{font-size:12px}
+ .inventory-table tbody .net-cell,
+ .inventory-table tbody .gross-cell{font-size:14px}
+}
