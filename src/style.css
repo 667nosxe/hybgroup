@@ -506,24 +506,3 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
 .plan-link b{font-size:12px}
 .plan-link span{color:#c4a873;font-size:10px;font-weight:700;letter-spacing:.02em}
 .plan-link:hover span{text-decoration:underline;color:#dfc99f}
-
-/* In-app apartment plan viewer */
-.plan-link{border:0;background:transparent;padding:0;cursor:pointer;font:inherit;text-align:left}
-.plan-backdrop{z-index:45}
-.plan-modal{width:min(1100px,100%);max-height:94vh;display:flex;flex-direction:column;overflow:hidden}
-.plan-modal .section-title{flex-shrink:0;margin-bottom:12px}
-.plan-modal .section-title h2{margin:4px 0;font-size:20px}
-.plan-tabs{display:flex;gap:8px;flex-shrink:0;margin-bottom:12px}
-.plan-tabs button{padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:#172122;color:#c8d0c8;font-size:12px;font-weight:800;cursor:pointer}
-.plan-tabs button.active{border-color:var(--gold);background:rgba(196,168,115,.13);color:#f0dfbb}
-.plan-image-wrap{min-height:0;overflow:auto;display:flex;align-items:flex-start;justify-content:center;border:1px solid var(--line);border-radius:9px;background:#f8f8f5}
-.plan-image-wrap img{display:block;width:100%;height:auto;max-height:68vh;object-fit:contain}
-.plan-caption{margin:9px 0 0;color:#b8c2b9;font-size:11px;line-height:1.5}
-@media(max-width:760px){
- .plan-modal{max-height:96vh;padding:14px}
- .plan-image-wrap img{width:auto;max-width:none;max-height:66vh}
- .plan-tabs button{flex:1;padding:9px 7px;font-size:11px}
-}
-
-.plan-embed-frame{display:block;width:100%;height:68vh;min-height:420px;border:0;background:#f8f8f5}
-@media(max-width:760px){.plan-embed-frame{height:62vh;min-height:360px}}
