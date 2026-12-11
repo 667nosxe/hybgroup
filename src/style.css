@@ -910,3 +910,13 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
 .detail-grid small,.customer-detail-fields small{font-size:10px;letter-spacing:.06em;color:#a9b5ad;font-weight:800}
 .customer-detail-fields b{overflow-wrap:anywhere}
 @media(max-width:760px){.customer-status-modal,.apartment-customer-detail{width:100%;max-width:none;max-height:calc(100dvh - 24px);margin:0 auto;overflow-y:auto}.customer-status-modal label{font-size:13px}.customer-status-modal input,.customer-status-modal textarea{font-size:16px}}
+
+/* Compact inventory filters: block and status stay side by side. */
+.inventory-toolbar{display:grid!important;grid-template-columns:minmax(180px,1fr) repeat(3,minmax(145px,190px)) auto;gap:9px!important;align-items:center}
+.inventory-toolbar .inventory-search{width:100%;min-width:0;grid-column:auto}
+.inventory-toolbar select{width:100%;min-width:0}
+@media(max-width:760px){
+ .inventory-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .inventory-toolbar .inventory-search{grid-column:1/-1!important}
+ .inventory-toolbar .owner-toggle{grid-column:1/-1!important;width:100%}
+}
