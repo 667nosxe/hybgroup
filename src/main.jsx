@@ -70,7 +70,8 @@ function App(){
  const [email,setEmail]=useState(''), [password,setPassword]=useState('');
  const [query,setQuery]=useState(''), [filter,setFilter]=useState(''), [block,setBlock]=useState('');
  const [ownerMode,setOwnerMode]=useState(false);
- const [statusDetail,setStatusDetail]=useState(null);\n const [planSelection,setPlanSelection]=useState(null), [planTab,setPlanTab]=useState('location');
+ const [statusDetail,setStatusDetail]=useState(null);
+ const [planSelection,setPlanSelection]=useState(null), [planTab,setPlanTab]=useState('location');
  const [selected,setSelected]=useState(null), [newStatus,setNewStatus]=useState('Görüşmede');
  const [customerName,setCustomerName]=useState(''), [customerPhone,setCustomerPhone]=useState(''), [note,setNote]=useState('');
  const admin=profile?.role==='admin';
