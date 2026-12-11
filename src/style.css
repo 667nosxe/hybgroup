@@ -897,3 +897,16 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
    grid-column:1/-1!important;
  }
 }
+
+.apartment-cell[role="button"]{cursor:pointer}
+.apartment-cell[role="button"]:hover b{text-decoration:underline;text-decoration-color:#c7a56a}
+.customer-status-modal,.apartment-customer-detail{max-height:min(88vh,850px);overflow-y:auto}
+.customer-status-modal label{display:block;margin:12px 0;color:var(--text,#e9ecef);font-size:13px;font-weight:700}
+.customer-status-modal input,.customer-status-modal textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;border:1px solid #3b4846;border-radius:9px;background:#141d1c;color:#f2f0e9;padding:12px;font:inherit}
+.customer-status-modal textarea{min-height:84px;resize:vertical}
+.customer-status-modal .required{color:#d8b879}
+.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 22px}
+.detail-grid>div,.customer-detail-fields p{display:flex;flex-direction:column;gap:5px;padding:12px;border:1px solid #35423f;border-radius:9px;background:#182220;min-width:0}
+.detail-grid small,.customer-detail-fields small{font-size:10px;letter-spacing:.06em;color:#a9b5ad;font-weight:800}
+.customer-detail-fields b{overflow-wrap:anywhere}
+@media(max-width:760px){.customer-status-modal,.apartment-customer-detail{width:100%;max-width:none;max-height:calc(100dvh - 24px);margin:0 auto;overflow-y:auto}.customer-status-modal label{font-size:13px}.customer-status-modal input,.customer-status-modal textarea{font-size:16px}}
