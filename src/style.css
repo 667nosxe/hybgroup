@@ -316,3 +316,16 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
   .auth-project .project-copy{padding:21px}
   .auth-layout .login{padding:22px}
 }
+
+
+/* Price is a verification field shown to advisors and administrators. */
+.price-cell{
+  min-width:145px;
+  color:#ead7ad;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.01em;
+}
+@media(max-width:760px){
+  .price-cell{min-width:135px}
+}
