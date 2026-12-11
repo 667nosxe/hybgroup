@@ -341,3 +341,7 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
   font-size:12px;
   line-height:1.6;
 }
+
+.owner-panel{border-color:rgba(196,168,115,.42);background:linear-gradient(145deg,rgba(35,42,40,.99),rgba(25,32,32,.99));}
+.owner-panel-note{margin:-3px 0 14px;color:#aeb8b0;font-size:12px;line-height:1.6;}
+.owner-status{display:inline-flex;padding:5px 9px;border:1px solid rgba(196,168,115,.28);border-radius:7px;background:rgba(196,168,115,.1);color:#d9c398;font-size:11px;font-weight:800;white-space:nowrap;}
