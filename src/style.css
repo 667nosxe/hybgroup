@@ -499,3 +499,10 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
  .inventory-table td{padding:5px 4px;font-size:10px}
  .inventory-table .price-cell{font-size:11px}
 }
+
+
+/* Clickable unit code opens the matching floor-plan sheet in a new tab. */
+.plan-link{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;color:#f1e8d2;text-decoration:none}
+.plan-link b{font-size:12px}
+.plan-link span{color:#c4a873;font-size:10px;font-weight:700;letter-spacing:.02em}
+.plan-link:hover span{text-decoration:underline;color:#dfc99f}
