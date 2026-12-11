@@ -37,6 +37,28 @@ function App(){
  const [ownerMode,setOwnerMode]=useState(false);
  const [activePage,setActivePage]=useState('overview');
  const [mobileMenuOpen,setMobileMenuOpen]=useState(false);
+ useEffect(()=>{
+  let startX=0,startY=0;
+  const onStart=e=>{
+   if(!e.touches||e.touches.length!==1)return;
+   startX=e.touches[0].clientX;
+   startY=e.touches[0].clientY;
+  };
+  const onEnd=e=>{
+   if(!e.changedTouches||e.changedTouches.length!==1)return;
+   const dx=e.changedTouches[0].clientX-startX;
+   const dy=e.changedTouches[0].clientY-startY;
+   if(Math.abs(dy)>65)return;
+   if(!mobileMenuOpen&&startX<=26&&dx>=65)setMobileMenuOpen(true);
+   else if(mobileMenuOpen&&dx<=-75)setMobileMenuOpen(false);
+  };
+  window.addEventListener('touchstart',onStart,{passive:true});
+  window.addEventListener('touchend',onEnd,{passive:true});
+  return ()=>{
+   window.removeEventListener('touchstart',onStart);
+   window.removeEventListener('touchend',onEnd);
+  };
+ },[mobileMenuOpen]);
  const [statusDetail,setStatusDetail]=useState(null);
  const [selected,setSelected]=useState(null), [newStatus,setNewStatus]=useState('Görüşmede');
  const [customerName,setCustomerName]=useState(''), [customerPhone,setCustomerPhone]=useState(''), [note,setNote]=useState('');
