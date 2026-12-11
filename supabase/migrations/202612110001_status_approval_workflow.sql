@@ -202,3 +202,7 @@ revoke all on function public.change_apartment_status(uuid,text) from public, an
 grant execute on function public.advisor_submit_status_request(uuid,text,text,text,text) to authenticated;
 grant execute on function public.admin_review_status_request(uuid,text,text) to authenticated;
 grant execute on function public.change_apartment_status(uuid,text) to authenticated;
+revoke all on function public.admin_assign_apartment(uuid,uuid) from public,anon;
+grant execute on function public.admin_assign_apartment(uuid,uuid) to authenticated;
+revoke all on function public.is_admin() from public,anon;
+grant execute on function public.is_admin() to authenticated;
