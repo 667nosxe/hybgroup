@@ -16,6 +16,7 @@ type ApartmentRow = {
   gross_area: number | null;
   net_area: number | null;
   location_note: string | null;
+  owner_name: string | null;
   sale_price: number | null;
 };
 
@@ -113,6 +114,8 @@ Deno.serve(async (req: Request) => {
         gross_area: numberValue(row[5]),
         net_area: numberValue(row[6]),
         location_note: textValue(row[7], 600),
+        // Column N: Müşteri / Malik.
+        owner_name: textValue(row[13], 200),
         // Column W: Şerefiyeli Toplam Fiyat (TL); K currently matches this value for all 155 units.
         sale_price: numberValue(row[22]),
       };
@@ -145,13 +148,13 @@ Deno.serve(async (req: Request) => {
     const count = data?.length ?? 0;
     await supabase.from("excel_sync_runs").insert({
       rows_received: rows.length, rows_upserted: count, status: "success",
-      message: "Daireler sheet synced, including sale_price; status, owner/customer names, deposits, notes, and valuation inputs were not changed.",
+      message: "Daireler sheet synced, including owner_name and sale_price; apartment status, transaction customer details, deposits, notes, and valuation inputs were not changed.",
     });
 
     return new Response(JSON.stringify({
       success: true, rows_received: rows.length, rows_upserted: count,
-      synced_fields: ["inventory", "sale_price"],
-      protected_fields: ["status", "owner", "customer", "deposit", "remaining_balance", "notes", "valuation_inputs"],
+      synced_fields: ["inventory", "owner_name", "sale_price"],
+      protected_fields: ["status", "transaction_customer", "deposit", "remaining_balance", "notes", "valuation_inputs"],
     }), {
       status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
