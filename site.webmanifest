@@ -1,0 +1,11 @@
+{
+  "name": "HYB ÇINARDERE Satış Paneli",
+  "short_name": "HYB Çınardere",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#172536",
+  "theme_color": "#172536",
+  "icons": [
+    { "src": "/hyb-app-icon-v3.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
