@@ -12,35 +12,6 @@ const formatPrice = value => value === null || value === undefined || value === 
 
 const PROJECT_IMAGE = '/pendik-cinardere-proje.webp';
 
-// Sayfalar, yüklenen mimari PDF paftalarının alt başlıklarından doğrulanmıştır.
-function floorPlanPage(unit){
- const block=String(unit?.block||'').trim().toLocaleLowerCase('tr-TR');
- const floor=String(unit?.floor||'').trim().toLocaleLowerCase('tr-TR');
- const n=Number(floor.match(/\d+/)?.[0]);
- const basement=floor.includes('bodrum');
- if(block.startsWith('a')){
-  if(basement)return ({1:8,2:7,3:6})[n]||null;
-  if(floor.includes('zemin'))return 9;
-  if(n===1||n===2)return 10;
-  if(n===3)return 11;
-  if(n>=4&&n<=8)return 12;
-  if(n===9)return 13;
- }
- if(block.startsWith('b')){
-  if(basement)return n===1?2:null;
-  if(floor.includes('zemin'))return 3;
-  if(n===1)return 4;
-  if(n===2)return 5;
-  if(n===3)return 6;
-  if(n===4)return 7;
-  if(n===5)return 8;
-  if(n===6)return 9;
-  if(n===7||n===8)return 10;
-  if(n===9)return 11;
- }
- return null;
-}
-
 function ProjectFeature(){
  return <section className="project-feature" aria-label="Pendik Çınardere projesi">
   <div className="project-visual">
