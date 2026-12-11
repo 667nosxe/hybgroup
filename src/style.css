@@ -211,3 +211,74 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
 }
+
+/* Pendik Çınardere project identity card: uses only the supplied project image. */
+.project-feature{
+  width:min(1050px,100%);
+  margin:0 auto 23px;
+  display:grid;
+  grid-template-columns:minmax(0,42%) minmax(0,58%);
+  overflow:hidden;
+  border:1px solid #d8d1c3;
+  border-radius:3px;
+  background:#f4f1e9;
+  color:#283137;
+  box-shadow:0 14px 34px rgba(0,0,0,.18);
+}
+.project-visual{position:relative;min-height:330px;background:#202a2b}
+.project-visual img{display:block;width:100%;height:100%;min-height:330px;object-fit:cover}
+.project-status{
+  position:absolute;top:17px;right:17px;
+  padding:5px 13px;
+  border:1px solid rgba(213,192,145,.82);
+  border-radius:999px;
+  color:#e6d4a9;
+  background:rgba(23,30,31,.88);
+  font:800 10px/1.35 Manrope,sans-serif;
+  letter-spacing:.13em;
+}
+.project-copy{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:30px 34px;
+  background:#f4f1e9;
+}
+.project-location{
+  color:#82714d;
+  font:800 10px/1.5 Manrope,sans-serif;
+  letter-spacing:.18em;
+}
+.project-copy h2{
+  margin:12px 0 9px;
+  color:#202a30;
+  font:500 clamp(23px,2.3vw,31px)/1.15 Georgia,'Times New Roman',serif;
+  letter-spacing:-.025em;
+}
+.project-copy p{
+  max-width:590px;
+  margin:0;
+  color:#626b6e;
+  font-size:13px;
+  line-height:1.75;
+}
+.project-facts{
+  display:flex;
+  align-items:center;
+  gap:28px;
+  margin-top:18px;
+  padding-top:14px;
+  border-top:1px solid #d9d4ca;
+  color:#5c6465;
+  font-size:12px;
+}
+.project-facts span{white-space:nowrap}
+.project-facts b{margin-right:4px;color:#806c45;font-weight:800}
+@media(max-width:760px){
+  .project-feature{grid-template-columns:minmax(0,1fr);max-width:520px}
+  .project-visual{min-height:0;aspect-ratio:4/3}
+  .project-visual img{min-height:0;height:100%;aspect-ratio:4/3;object-fit:cover}
+  .project-copy{padding:23px 22px}
+  .project-copy h2{font-size:26px}
+  .project-facts{gap:22px;margin-top:15px}
+}

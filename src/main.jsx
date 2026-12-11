@@ -8,6 +8,23 @@ const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 const supabase = URL && KEY ? createClient(URL, KEY) : null;
 const STATUSES = ['Satışta','Görüşmede','Rezerve','Kapora Alındı','Satıldı'];
 
+const PROJECT_IMAGE = '/pendik-cinardere-proje.webp';
+
+function ProjectFeature(){
+ return <section className="project-feature" aria-label="Pendik Çınardere projesi">
+  <div className="project-visual">
+   <img src={PROJECT_IMAGE} alt="Pendik Çınardere konut ve ticari alan projesinin mimari görseli"/>
+   <span className="project-status">DEVAM EDİYOR</span>
+  </div>
+  <div className="project-copy">
+   <div className="project-location">ÇINARDERE MAH., PENDİK / İSTANBUL</div>
+   <h2>Pendik Çınardere</h2>
+   <p>Pendik Çınardere'de kentsel dönüşüm kapsamında planlanan, 160 konut ve 20 ticari alandan oluşan proje. Proje aşamasında, ruhsat bekleniyor.</p>
+   <div className="project-facts"><span><b>160</b> Konut</span><span><b>20</b> Ticari Alan</span></div>
+  </div>
+ </section>;
+}
+
 function App(){
  const [session,setSession]=useState(null), [profile,setProfile]=useState(null);
  const [items,setItems]=useState([]), [users,setUsers]=useState([]);
@@ -63,7 +80,7 @@ function App(){
  if(!session)return <main className="setup"><form className="login" onSubmit={login}><div className="eyebrow">PENDİK 4091 ADA 3 PARSEL</div><h1>Satış Paneli</h1><p className="muted">Yetkili kullanıcı girişi</p><label>E-posta<input type="email" value={email} onChange={e=>setEmail(e.target.value)} required/></label><label>Şifre<input type="password" value={password} onChange={e=>setPassword(e.target.value)} required/></label><button>Giriş yap</button>{error&&<p className="error">{error}</p>}</form></main>;
  const count=s=>items.filter(x=>x.status===s).length;
  return <><header><div><div className="brand-row"><div className="brand-mark">HYB</div><div><div className="brand">HYB GROUP</div><div className="sub">PENDİK 4091 ADA 3 PARSEL · SATIŞ TAKİP</div></div></div></div><div className="user"><span>{profile?.full_name||session.user.email} · {admin?'Yönetici':'Danışman'}</span><button className="ghost" onClick={()=>supabase.auth.signOut()}>Çıkış</button></div></header>
- <main><section className="page-heading"><div><div className="eyebrow">HYB GROUP · PROJE YÖNETİMİ</div><h1>Satış operasyonları</h1><p>Daire envanteri, satış durumları ve danışman talepleri tek ekranda.</p></div><div className="page-tag"><span className="page-tag-dot"></span>Portföy görünümü</div></section><section className="stats"><div><small>Satışta</small><strong>{count('Satışta')}</strong></div><div><small>Görüşmede</small><strong>{count('Görüşmede')}</strong></div><div><small>Rezerve / Kapora</small><strong>{count('Rezerve')+count('Kapora Alındı')}</strong></div><div><small>Satıldı</small><strong>{count('Satıldı')}</strong></div></section>
+ <main><section className="page-heading"><div><div className="eyebrow">HYB GROUP · PROJE YÖNETİMİ</div><h1>Satış operasyonları</h1><p>Daire envanteri, satış durumları ve danışman talepleri tek ekranda.</p></div><div className="page-tag"><span className="page-tag-dot"></span>Portföy görünümü</div></section><ProjectFeature/><section className="stats"><div><small>Satışta</small><strong>{count('Satışta')}</strong></div><div><small>Görüşmede</small><strong>{count('Görüşmede')}</strong></div><div><small>Rezerve / Kapora</small><strong>{count('Rezerve')+count('Kapora Alındı')}</strong></div><div><small>Satıldı</small><strong>{count('Satıldı')}</strong></div></section>
  {error&&<div className="alert">{error}</div>}
  {admin&&<section className="panel"><div className="section-title"><h2>Onay bekleyen durum talepleri</h2><span className="count">{pending.length}</span></div>
  {pending.length?<div className="tablewrap"><table><thead><tr><th>Daire</th><th>Danışman</th><th>Mevcut</th><th>Talep</th><th>Müşteri</th><th>Telefon</th><th>Açıklama</th><th>İşlem</th></tr></thead><tbody>{pending.map(r=><tr key={r.id}><td><b>{r.apartment_code}</b></td><td>{r.requested_by_name||'—'}</td><td>{r.old_status}</td><td><b>{r.new_status}</b></td><td>{r.customer_name||'—'}</td><td>{r.customer_phone||'—'}</td><td className="note-cell">{r.note||'—'}</td><td><div className="actions"><button onClick={()=>reviewRequest(r.id,'approved')}>Onayla</button><button className="danger" onClick={()=>reviewRequest(r.id,'rejected')}>Reddet</button></div></td></tr>)}</tbody></table></div>:<p className="muted">Bekleyen talep yok.</p>}</section>}
