@@ -30,6 +30,10 @@ const ALLOCATION_IMAGES = [
   "https://1drv.ms/i/c/b773f22a67c093e3/IQDL5ZeeFXrTTZJ3gvIF0SYnAcKehce4PLe1Htv58s2yp5A?download=1",
   "https://1drv.ms/i/c/b773f22a67c093e3/IQBevXiSvg5nQ7RkPbCTHkdIATV8hpnD4lJaw33vqeRW-J0?download=1"
 ];
+function oneDriveDirectImage(shareUrl){
+ const token=btoa(unescape(encodeURIComponent(shareUrl.split('?')[0]))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ return 'https://api.onedrive.com/v1.0/shares/u!'+token+'/root/content';
+}
 const ARCHITECTURE_IMAGES = [
   "https://1drv.ms/i/c/b773f22a67c093e3/IQAHMcsmRqw3T5aGb06WwBQWAd99TwNBspQ0LpmF9tsHxz0?download=1",
   "https://1drv.ms/i/c/b773f22a67c093e3/IQBIBSVfd6ghTZU6l-zYus5vAQv3KerOqa3HlTE7xr-fUmA?download=1",
