@@ -86,7 +86,7 @@ function App(){
  if(!supabase)return <main className="setup"><section className="login"><h1>PENDİK 4091</h1><h2>Satış Takip Paneli</h2><p>Supabase bağlantı ayarları eksik.</p></section></main>;
  if(!session)return <main className="setup"><div className="auth-layout"><div className="auth-project"><ProjectFeature/></div><form className="login" onSubmit={login}><div className="eyebrow">HYB GROUP · PENDİK 4091 ADA 3 PARSEL</div><h1>Satış Paneli</h1><p className="muted">Yetkili kullanıcı girişi</p><label>E-posta<input type="email" value={email} onChange={e=>setEmail(e.target.value)} required/></label><label>Şifre<input type="password" value={password} onChange={e=>setPassword(e.target.value)} required/></label><button>Giriş yap</button>{error&&<p className="error">{error}</p>}</form></div></main>;
  const count=s=>items.filter(x=>x.status===s).length;
- return <div className="app-shell">
+ return <><div className="app-shell">
  <aside className="sidebar">
   <div className="sidebar-brand"><div className="brand-mark">HYB</div><div><b>HYB GROUP</b><small>PROJE YÖNETİMİ</small></div></div>
   <div className="sidebar-caption">ÇALIŞMA ALANI</div>
