@@ -632,3 +632,20 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
  .crm-stats{gap:8px}
  .crm-stats>div{padding:11px}
 }
+
+
+/* Fix: restore navigation labels on mobile after the tablet icon-only rule. */
+@media(max-width:760px){
+  .sidebar .side-nav button:not(.active){
+    font-size:13px;
+  }
+  .sidebar .side-nav button{
+    min-height:58px;
+    line-height:1.35;
+    font-family:inherit;
+    font-weight:600;
+  }
+  .sidebar .side-nav button>span{
+    flex:0 0 22px;
+  }
+}
