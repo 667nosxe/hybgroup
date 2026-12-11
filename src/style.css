@@ -831,3 +831,69 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
  .workspace-main .inventory-table tbody tr td.price-cell{margin-top:0!important}
  .workspace-main .inventory-table tbody tr td.status-cell{margin-top:0!important}
 }
+
+
+/* Final mobile inventory layout: area figures occupy the marked header space. */
+.unit-mobile-areas{display:none}
+@media screen and (max-width:760px){
+ .workspace-main .inventory-table tbody tr td.apartment-cell{
+   display:grid!important;
+   grid-template-columns:minmax(82px,.78fr) minmax(0,1.42fr)!important;
+   grid-template-rows:auto!important;
+   align-items:center!important;
+   gap:8px!important;
+   grid-column:1/-1!important;
+   min-height:0!important;
+   padding:5px 2px 11px!important;
+   border-bottom:1px solid #34413e!important;
+ }
+ .workspace-main .inventory-table tbody tr td.apartment-cell:before{
+   display:none!important;content:none!important;
+ }
+ .workspace-main .unit-mobile-id{
+   display:flex!important;flex-direction:column!important;
+   align-items:flex-start!important;justify-content:center!important;
+   min-width:0!important;gap:5px!important;
+ }
+ .workspace-main .unit-mobile-id small,
+ .workspace-main .unit-mobile-areas small{
+   display:block!important;margin:0!important;
+   color:#a9b5ad!important;font-size:10px!important;
+   font-weight:800!important;letter-spacing:.06em!important;
+ }
+ .workspace-main .unit-mobile-id b{
+   display:block!important;color:#f2e9d7!important;
+   font-size:20px!important;line-height:1.2!important;
+   white-space:nowrap!important;
+ }
+ .workspace-main .unit-mobile-areas{
+   display:grid!important;
+   grid-template-columns:repeat(2,minmax(0,1fr))!important;
+   align-items:center!important;gap:7px!important;
+   min-width:0!important;
+ }
+ .workspace-main .unit-mobile-areas span{
+   display:flex!important;flex-direction:column!important;
+   min-width:0!important;gap:5px!important;
+   color:#f0dfbd!important;font-size:15px!important;
+   font-weight:800!important;line-height:1.2!important;
+ }
+ .workspace-main .unit-mobile-areas span b{
+   color:#f0dfbd!important;font-size:15px!important;
+   overflow-wrap:anywhere!important;
+ }
+ .workspace-main .inventory-table tbody tr td.floor-cell,
+ .workspace-main .inventory-table tbody tr td.type-cell{
+   display:flex!important;grid-column:span 1!important;
+   align-items:flex-start!important;
+ }
+ .workspace-main .inventory-table tbody tr td.net-cell,
+ .workspace-main .inventory-table tbody tr td.gross-cell,
+ .workspace-main .inventory-table tbody tr td.assign-cell{
+   display:none!important;
+ }
+ .workspace-main .inventory-table tbody tr td.price-cell,
+ .workspace-main .inventory-table tbody tr td.status-cell{
+   grid-column:1/-1!important;
+ }
+}
