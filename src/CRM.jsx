@@ -55,7 +55,6 @@ export default function CRM({supabase, session, profile, admin, users, items}) {
     loadCustomers();
     const channel = supabase.channel('crm-live-'+session.user.id)
       .on('postgres_changes',{event:'*',schema:'public',table:'customers'},loadCustomers)
-      .on('postgres_changes',{event:'*',schema:'public',table:'customer_interactions'},() => { if(active) loadDetail(active); })
       .subscribe();
     return () => supabase.removeChannel(channel);
   },[supabase,session.user.id]);
@@ -107,6 +106,7 @@ export default function CRM({supabase, session, profile, admin, users, items}) {
     const payload = {
       full_name:draft.full_name.trim(),phone:draft.phone.trim(),email:draft.email.trim()||null,
       budget_min:min,budget_max:max,source:draft.source,stage:draft.stage,
+      ...(admin&&editId?{assigned_to:draft.assigned_to}:{}),
       first_contact_at:new Date(draft.first_contact_at).toISOString(),
       next_follow_up_at:draft.next_follow_up_at?new Date(draft.next_follow_up_at).toISOString():null,
       notes:draft.notes.trim()||null,loss_reason:draft.loss_reason.trim()||null
@@ -220,6 +220,7 @@ export default function CRM({supabase, session, profile, admin, users, items}) {
     {active&&<div className="modal-backdrop crm-modal-layer" onMouseDown={e=>{if(e.target===e.currentTarget)setActive(null)}}>
       <section className="request-modal customer-detail">
         <div className="section-title"><div><div className="eyebrow">MÜŞTERİ DOSYASI</div><h2>{active.full_name}</h2><p className="muted">{active.phone} · {active.email||'E-posta yok'}</p></div><button type="button" className="ghost close" onClick={()=>setActive(null)}>×</button></div>
+        {error&&<div className="alert crm-alert">{error}<button type="button" className="ghost small" onClick={()=>setError('')}>Kapat</button></div>}
         <div className="customer-actions"><a className="whatsapp-link" href={'https://wa.me/'+whatsappNumber} target="_blank" rel="noreferrer">WhatsApp'ta aç</a><button type="button" className="ghost" onClick={()=>openForm(active)}>Düzenle</button></div>
         <div className="form-grid"><div className="detail-box"><small>Bütçe</small><b>{active.budget_min||active.budget_max?money(active.budget_min)+' – '+money(active.budget_max):'Belirtilmedi'}</b></div><div className="detail-box"><small>Kaynak</small><b>{active.source}</b></div></div>
         <div className="form-grid"><div className="detail-box"><small>İlk temas</small><b>{dateText(active.first_contact_at)}</b></div><div className="detail-box"><small>Sonraki takip</small><b>{dateText(active.next_follow_up_at)}</b></div></div>
