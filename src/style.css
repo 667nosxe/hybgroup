@@ -719,3 +719,64 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
  .inventory-table tbody .net-cell,
  .inventory-table tbody .gross-cell{font-size:14px}
 }
+
+
+/* Hard override for narrow phones: turn the inventory table into true stacked cards. */
+@media screen and (max-width:760px){
+  .workspace-main .tablewrap.inventory-tablewrap{
+    display:block!important;width:100%!important;max-width:100%!important;
+    overflow-x:hidden!important;overflow-y:visible!important;
+  }
+  .workspace-main .inventory-tablewrap table.inventory-table{
+    display:block!important;width:100%!important;min-width:0!important;
+    max-width:100%!important;table-layout:auto!important;border-collapse:separate!important;
+  }
+  .workspace-main .inventory-table thead{display:none!important}
+  .workspace-main .inventory-table tbody{
+    display:grid!important;width:100%!important;min-width:0!important;
+    gap:10px!important;
+  }
+  .workspace-main .inventory-table tbody tr{
+    display:grid!important;width:100%!important;min-width:0!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    gap:10px!important;box-sizing:border-box!important;
+    padding:13px!important;margin:0!important;
+    border:1px solid #3a4846!important;border-radius:12px!important;
+    background:#172120!important;
+  }
+  .workspace-main .inventory-table tbody tr td{
+    display:flex!important;flex-direction:column!important;
+    align-items:flex-start!important;justify-content:center!important;
+    width:auto!important;min-width:0!important;max-width:100%!important;
+    box-sizing:border-box!important;overflow:hidden!important;
+    padding:4px 2px!important;border:0!important;
+    white-space:normal!important;overflow-wrap:anywhere!important;
+    font-size:13px!important;line-height:1.35!important;
+  }
+  .workspace-main .inventory-table tbody tr td:before{
+    content:attr(data-label)!important;display:block!important;
+    margin:0 0 5px!important;color:#a9b5ad!important;
+    font-size:10px!important;font-weight:800!important;
+    letter-spacing:.06em!important;text-transform:uppercase!important;
+  }
+  .workspace-main .inventory-table tbody tr td.apartment-cell{
+    grid-column:1/-1!important;padding-bottom:9px!important;
+    border-bottom:1px solid #34413e!important;
+  }
+  .workspace-main .inventory-table tbody tr td.apartment-cell:before{content:"DAİRE"!important}
+  .workspace-main .inventory-table tbody tr td.apartment-cell b{font-size:19px!important}
+  .workspace-main .inventory-table tbody tr td.owner-name-cell{grid-column:1/-1!important}
+  .workspace-main .inventory-table tbody tr td.price-cell{
+    grid-column:1/-1!important;min-width:0!important;
+    padding:10px!important;border-radius:8px!important;
+    background:rgba(199,165,106,.09)!important;font-size:15px!important;
+  }
+  .workspace-main .inventory-table tbody tr td.status-cell,
+  .workspace-main .inventory-table tbody tr td.assign-cell,
+  .workspace-main .inventory-table tbody tr td.action-cell{grid-column:1/-1!important;align-items:stretch!important}
+  .workspace-main .inventory-table tbody tr td select,
+  .workspace-main .inventory-table tbody tr td button{
+    display:block!important;width:100%!important;min-width:0!important;
+    max-width:100%!important;box-sizing:border-box!important;
+  }
+}
