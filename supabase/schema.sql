@@ -19,6 +19,7 @@ create table if not exists public.apartments (
   gross_area numeric,
   net_area numeric,
   location_note text,
+  owner_name text,
   status text not null default 'Satışta'
     check (status in ('Toprak Sahibi','Satışta','Görüşmede','Rezerve','Kapora Alındı','Satıldı')),
   updated_at timestamptz not null default now(),
