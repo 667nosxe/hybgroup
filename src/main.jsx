@@ -13,37 +13,37 @@ const formatPrice = value => value === null || value === undefined || value === 
 const PROJECT_IMAGE = '/pendik-cinardere-proje.webp';
 
 const ALLOCATION_IMAGES = [
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!s7393f757714149c6a5d3b0505ef0598a",
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!s1a3738dd1f6141a2bf6835109c49880f",
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!s6f4e3a726ae64fe592661f66ffae2a1d",
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!sc4ca7b2da43340a89ba939d313cfc002",
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!se46c3474a931473d9ff6045ed531fa2a",
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!se4a24faf16834ad79690a390e479d885",
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!sf76920f7dad046b781fb079a7809839d",
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!sa8ac071a250f481781073f30f1dc3862",
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!s1293b4c218014216896a08e93e17ea55",
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!s39de5f5951064f748be268c09f3ec459",
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!s28403fdb7e2c4ec3bcb2976a03cf26f8",
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!secf2b6dbdcb24743a9f730ea3c7a6ca4",
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!s3b81a70c8c3b40b6a44815474cdb6c9c",
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!sdde822eef28346f9a942ab62f9121ce5",
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!s9e97e5cb7a154dd3927782f205d12627",
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!s9278bd5e0ebe4367b4643db0931e4748"
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!s7393f757714149c6a5d3b0505ef0598a",
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!s1a3738dd1f6141a2bf6835109c49880f",
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!s6f4e3a726ae64fe592661f66ffae2a1d",
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!sc4ca7b2da43340a89ba939d313cfc002",
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!se46c3474a931473d9ff6045ed531fa2a",
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!se4a24faf16834ad79690a390e479d885",
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!sf76920f7dad046b781fb079a7809839d",
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!sa8ac071a250f481781073f30f1dc3862",
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!s1293b4c218014216896a08e93e17ea55",
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!s39de5f5951064f748be268c09f3ec459",
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!s28403fdb7e2c4ec3bcb2976a03cf26f8",
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!secf2b6dbdcb24743a9f730ea3c7a6ca4",
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!s3b81a70c8c3b40b6a44815474cdb6c9c",
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!sdde822eef28346f9a942ab62f9121ce5",
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!s9e97e5cb7a154dd3927782f205d12627",
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!s9278bd5e0ebe4367b4643db0931e4748"
 ];
 const ARCHITECTURE_IMAGES = [
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!s26cb3107ac464f3796866f4e96c01416",
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!s5f250548a8774d21953a97ecd8bace6f",
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!s028422c376054e559a09e000cfc3365d",
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!scec9b24fe18b4d8da931c58854bc5685",
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!s8bdad29c4c1048d0a11e1e4fd8fbeae0",
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!s978e36ac118f41d2848717143a6d1b1c",
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!sceb08cbe25f945b2a75ed034584e2c3f",
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!s3806b96693284c4c961dab420cfdc180",
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!sc1081e8f0f684c95ae503ccd794a8ab9",
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!se530bb474c41499d8b6390cd6fc89276",
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!s30e62d41a0f14b7e8c89d322dec15c06",
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!s9aad6a3a9e054208aa9b6cc370f56c24",
-  "https://onedrive.live.com/download?cid=b773f22a67c093e3&resid=B773F22A67C093E3!s5211d44e61d64619b446eb26256303ee"
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!s26cb3107ac464f3796866f4e96c01416",
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!s5f250548a8774d21953a97ecd8bace6f",
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!s028422c376054e559a09e000cfc3365d",
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!scec9b24fe18b4d8da931c58854bc5685",
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!s8bdad29c4c1048d0a11e1e4fd8fbeae0",
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!s978e36ac118f41d2848717143a6d1b1c",
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!sceb08cbe25f945b2a75ed034584e2c3f",
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!s3806b96693284c4c961dab420cfdc180",
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!sc1081e8f0f684c95ae503ccd794a8ab9",
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!se530bb474c41499d8b6390cd6fc89276",
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!s30e62d41a0f14b7e8c89d322dec15c06",
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!s9aad6a3a9e054208aa9b6cc370f56c24",
+  "https://onedrive.live.com/embed?resid=B773F22A67C093E3!s5211d44e61d64619b446eb26256303ee"
 ];
 function allocationPage(unit){const b=String(unit?.block||'').toLocaleLowerCase('tr-TR');const f=String(unit?.floor||'').toLocaleLowerCase('tr-TR');const n=Number(f.match(/\d+/)?.[0]);if(b.startsWith('a')){if(f.includes('bodrum'))return ({1:7,2:6,3:5})[n]||null;if(f.includes('zemin'))return 8;if(n===1)return 9;if(n===2)return 10;if(n===3)return 11;if(n===4)return 12;if(n===5)return 13;if(n===6)return 14;if(n===7||n===8)return 15;if(n===9)return 16;}if(b.startsWith('b')){if(f.includes('bodrum'))return n===1?1:null;if(f.includes('zemin'))return 2;if(n>=1&&n<=9)return n+2;}return null;}
 function architecturePage(unit){const b=String(unit?.block||'').toLocaleLowerCase('tr-TR');const f=String(unit?.floor||'').toLocaleLowerCase('tr-TR');const n=Number(f.match(/\d+/)?.[0]);if(b.startsWith('a')){if(f.includes('bodrum'))return ({1:8,2:7,3:6})[n]||null;if(f.includes('zemin'))return 9;if(n===1||n===2)return 10;if(n===3)return 11;if(n>=4&&n<=8)return 12;if(n===9)return 13;}if(b.startsWith('b')){if(f.includes('bodrum'))return n===1?2:null;if(f.includes('zemin'))return 3;if(n===1)return 4;if(n===2)return 5;if(n===3)return 6;if(n===4)return 7;if(n===5)return 8;if(n===6)return 9;if(n===7||n===8)return 10;if(n===9)return 11;}return null;}
