@@ -946,3 +946,21 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
  .workspace-main .toolbar.inventory-toolbar{display:flex!important;align-items:center!important}
  .workspace-main .inventory-filter-row{display:flex;gap:9px;flex:0 0 auto}
 }
+
+
+/* Softer warm-light workspace: reduce glare on large displays. */
+.app-shell{background:#e7e5df!important;color:#252c2b}
+.workspace{background:#e7e5df!important}
+.topbar{background:#e4e2dc!important;border-bottom-color:#d2cec3!important}
+.workspace-main{background:transparent}
+.workspace-main>.page-heading h1{color:#303735!important}
+.workspace-main>.page-heading p{color:#68716d!important}
+.workspace-main>.page-heading .eyebrow{color:#92794e!important}
+.project-feature{background:#e5e1d7!important;border-color:#d0c9b9!important}
+.project-copy{background:#e5e1d7!important}
+.quick-links button{background:#e9e6df!important;border-color:#d1ccc0!important;color:#303735!important}
+.quick-links button:hover{background:#f0ede6!important}
+@media(max-width:760px){
+ .topbar{background:#e4e2dc!important}
+ .workspace-main{background:#e7e5df!important}
+}
