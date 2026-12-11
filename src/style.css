@@ -329,3 +329,15 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
 @media(max-width:760px){
   .price-cell{min-width:135px}
 }
+
+.inventory-guidance{
+  margin:0 0 14px;
+  padding:11px 13px;
+  border:1px solid rgba(196,168,115,.28);
+  border-left:3px solid var(--gold);
+  border-radius:8px;
+  color:#c9d0c8;
+  background:rgba(196,168,115,.07);
+  font-size:12px;
+  line-height:1.6;
+}
