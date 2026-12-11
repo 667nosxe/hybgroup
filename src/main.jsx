@@ -35,6 +35,7 @@ function App(){
  const [email,setEmail]=useState(''), [password,setPassword]=useState('');
  const [query,setQuery]=useState(''), [filter,setFilter]=useState(''), [block,setBlock]=useState('');
  const [ownerMode,setOwnerMode]=useState(false);
+ const [statusDetail,setStatusDetail]=useState(null);
  const [selected,setSelected]=useState(null), [newStatus,setNewStatus]=useState('Görüşmede');
  const [customerName,setCustomerName]=useState(''), [customerPhone,setCustomerPhone]=useState(''), [note,setNote]=useState('');
  const admin=profile?.role==='admin';
@@ -83,7 +84,20 @@ function App(){
  if(!session)return <main className="setup"><div className="auth-layout"><div className="auth-project"><ProjectFeature/></div><form className="login" onSubmit={login}><div className="eyebrow">HYB GROUP · PENDİK 4091 ADA 3 PARSEL</div><h1>Satış Paneli</h1><p className="muted">Yetkili kullanıcı girişi</p><label>E-posta<input type="email" value={email} onChange={e=>setEmail(e.target.value)} required/></label><label>Şifre<input type="password" value={password} onChange={e=>setPassword(e.target.value)} required/></label><button>Giriş yap</button>{error&&<p className="error">{error}</p>}</form></div></main>;
  const count=s=>items.filter(x=>x.status===s).length;
  return <><header><div><div className="brand-row"><div className="brand-mark">HYB</div><div><div className="brand">HYB GROUP</div><div className="sub">PENDİK 4091 ADA 3 PARSEL · SATIŞ TAKİP</div></div></div></div><div className="user"><span>{profile?.full_name||session.user.email} · {admin?'Yönetici':'Danışman'}</span><button className="ghost" onClick={()=>supabase.auth.signOut()}>Çıkış</button></div></header>
- <main><section className="page-heading"><div><div className="eyebrow">HYB GROUP · PROJE YÖNETİMİ</div><h1>Satış operasyonları</h1><p>Daire envanteri, satış fiyatları, durumlar ve danışman talepleri tek ekranda.</p></div><div className="page-tag"><span className="page-tag-dot"></span>Portföy görünümü</div></section><ProjectFeature/><section className="stats"><div><small>Satışta</small><strong>{count('Satışta')}</strong></div><div><small>Görüşmede</small><strong>{count('Görüşmede')}</strong></div><div><small>Rezerve / Kapora</small><strong>{count('Rezerve')+count('Kapora Alındı')}</strong></div><div><small>Satıldı</small><strong>{count('Satıldı')}</strong></div></section>
+ <main><section className="page-heading"><div><div className="eyebrow">HYB GROUP · PROJE YÖNETİMİ</div><h1>Satış operasyonları</h1><p>Daire envanteri, satış fiyatları, durumlar ve danışman talepleri tek ekranda.</p></div><div className="page-tag"><span className="page-tag-dot"></span>Portföy görünümü</div></section><ProjectFeature/><section className="stats" aria-label="Satış durumu özeti">
+  <button type="button" className="stat-card" onClick={()=>setStatusDetail({title:'Satışta olan daireler',statuses:['Satışta']})} aria-label={`Satışta ${count('Satışta')} daireyi görüntüle`}>
+   <small>Satışta</small><strong>{count('Satışta')}</strong><span className="stat-hint">Daireleri görüntüle <span aria-hidden="true">↗</span></span>
+  </button>
+  <button type="button" className="stat-card" onClick={()=>setStatusDetail({title:'Görüşmede olan daireler',statuses:['Görüşmede']})} aria-label={`Görüşmede ${count('Görüşmede')} daireyi görüntüle`}>
+   <small>Görüşmede</small><strong>{count('Görüşmede')}</strong><span className="stat-hint">Daireleri görüntüle <span aria-hidden="true">↗</span></span>
+  </button>
+  <button type="button" className="stat-card" onClick={()=>setStatusDetail({title:'Rezerve ve kapora alınan daireler',statuses:['Rezerve','Kapora Alındı']})} aria-label={`Rezerve veya kapora alınan ${count('Rezerve')+count('Kapora Alındı')} daireyi görüntüle`}>
+   <small>Rezerve / Kapora</small><strong>{count('Rezerve')+count('Kapora Alındı')}</strong><span className="stat-hint">Durumları görüntüle <span aria-hidden="true">↗</span></span>
+  </button>
+  <button type="button" className="stat-card" onClick={()=>setStatusDetail({title:'Satılan daireler',statuses:['Satıldı']})} aria-label={`Satıldı ${count('Satıldı')} daireyi görüntüle`}>
+   <small>Satıldı</small><strong>{count('Satıldı')}</strong><span className="stat-hint">Daireleri görüntüle <span aria-hidden="true">↗</span></span>
+  </button>
+ </section>
  {error&&<div className="alert">{error}</div>}
  {admin&&<section className="panel"><div className="section-title"><h2>Onay bekleyen durum talepleri</h2><span className="count">{pending.length}</span></div>
  {pending.length?<div className="tablewrap"><table><thead><tr><th>Daire</th><th>Danışman</th><th>Mevcut</th><th>Talep</th><th>Müşteri</th><th>Telefon</th><th>Açıklama</th><th>İşlem</th></tr></thead><tbody>{pending.map(r=><tr key={r.id}><td><b>{r.apartment_code}</b></td><td>{r.requested_by_name||'—'}</td><td>{r.old_status}</td><td><b>{r.new_status}</b></td><td>{r.customer_name||'—'}</td><td>{r.customer_phone||'—'}</td><td className="note-cell">{r.note||'—'}</td><td><div className="actions"><button onClick={()=>reviewRequest(r.id,'approved')}>Onayla</button><button className="danger" onClick={()=>reviewRequest(r.id,'rejected')}>Reddet</button></div></td></tr>)}</tbody></table></div>:<p className="muted">Bekleyen talep yok.</p>}</section>}
@@ -99,6 +113,27 @@ function App(){
  {!admin&&<section className="panel"><h2>Durum taleplerim ve müşteri kayıtlarım</h2>{requests.length?<div className="tablewrap"><table><thead><tr><th>Daire</th><th>Talep</th><th>Müşteri</th><th>Telefon</th><th>Açıklama</th><th>Durum</th><th>Yönetici notu</th><th>Talep tarihi</th><th>Sonuç tarihi</th></tr></thead><tbody>{requests.map(r=><tr key={r.id}><td>{r.apartment_code}</td><td>{r.old_status} → {r.new_status}</td><td>{r.customer_name||'—'}</td><td>{r.customer_phone||'—'}</td><td className="note-cell">{r.note||'—'}</td><td><span className={'request-state '+r.request_status}>{r.request_status==='pending'?'Bekliyor':r.request_status==='approved'?'Onaylandı':'Reddedildi'}</span></td><td className="note-cell">{r.admin_note||'—'}</td><td>{new Date(r.created_at).toLocaleString('tr-TR')}</td><td>{r.reviewed_at?new Date(r.reviewed_at).toLocaleString('tr-TR'):'—'}</td></tr>)}</tbody></table></div>:<p className="muted">Henüz durum talebiniz yok.</p>}<div className="foot">Bu alanda yalnızca kendi açtığınız taleplere ait müşteri ve telefon bilgileri görünür.</div></section>}
  {admin&&<section className="panel history"><h2>Son durum değişiklikleri</h2>{history.length?<div className="tablewrap"><table><thead><tr><th>Daire</th><th>Eski durum</th><th>Yeni durum</th><th>İşlemi yapan</th><th>Tarih</th></tr></thead><tbody>{history.map(h=><tr key={h.id}><td>{h.apartment_code}</td><td>{h.old_status||'—'}</td><td>{h.new_status}</td><td>{h.changed_by_name||'—'}</td><td>{new Date(h.changed_at).toLocaleString('tr-TR')}</td></tr>)}</tbody></table></div>:<p className="muted">Henüz işlem kaydı yok.</p>}</section>}
  </main>
+  {statusDetail&&<div className="modal-backdrop status-detail-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setStatusDetail(null)}} role="presentation">
+   <section className="request-modal status-detail-modal" role="dialog" aria-modal="true" aria-labelledby="status-detail-title">
+    <div className="section-title">
+     <div><div className="eyebrow">DAİRE DURUM DETAYI</div><h2 id="status-detail-title">{statusDetail.title}</h2><p className="muted">{items.filter(x=>statusDetail.statuses.includes(x.status)).length} daire listeleniyor</p></div>
+     <button type="button" className="ghost close" aria-label="Kapat" onClick={()=>setStatusDetail(null)}>×</button>
+    </div>
+    {items.filter(x=>statusDetail.statuses.includes(x.status)).length?
+     <div className="tablewrap status-detail-table"><table>
+      <thead><tr><th>Daire</th><th>Kat</th><th>Tip</th><th>Brüt m²</th><th>Net m²</th><th>Satış fiyatı</th><th>Durum</th></tr></thead>
+      <tbody>{items.filter(x=>statusDetail.statuses.includes(x.status)).sort((a,b)=>(a.code||'').localeCompare(b.code||'','tr')).map(x=><tr key={x.id}>
+       <td><b>{x.code||`${x.block} · ${x.unit_no}`}</b></td>
+       <td>{x.floor??'—'}</td><td>{x.unit_type??'—'}</td>
+       <td>{x.gross_area??'—'}</td><td>{x.net_area??'—'}</td>
+       <td className="price-cell">{formatPrice(x.sale_price)}</td>
+       <td><span className="status-label">{x.status}</span></td>
+      </tr>)}</tbody>
+     </table></div>
+     :<div className="empty status-empty">Bu durumda kayıtlı daire bulunmuyor.</div>}
+    <div className="modal-actions"><button type="button" className="ghost" onClick={()=>setStatusDetail(null)}>Kapat</button></div>
+   </section>
+  </div>}
  {selected&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setSelected(null)}}><form className="request-modal" onSubmit={submitRequest}><div className="section-title"><div><div className="eyebrow">DAİRE DURUM TALEBİ</div><h2>{selected.block} · {selected.unit_no}</h2></div><button type="button" className="ghost close" onClick={()=>setSelected(null)}>×</button></div><p className="muted">Mevcut durum: {selected.status}. Talebiniz yönetici onayından sonra uygulanır.</p><label>Talep edilen durum<select value={newStatus} onChange={e=>setNewStatus(e.target.value)}>{STATUSES.map(s=><option key={s}>{s}</option>)}</select></label><label>Müşteri adı<input value={customerName} onChange={e=>setCustomerName(e.target.value)} placeholder="İsteğe bağlı"/></label><label>Müşteri telefonu<input value={customerPhone} onChange={e=>setCustomerPhone(e.target.value)} placeholder="İsteğe bağlı"/></label><label>Açıklama{(newStatus==='Kapora Alındı'||newStatus==='Satıldı')&&<b className="required"> (zorunlu)</b>}<textarea value={note} onChange={e=>setNote(e.target.value)} required={newStatus==='Kapora Alındı'||newStatus==='Satıldı'} placeholder="Görüşme, kapora veya satış bilgisi..."/></label><div className="modal-actions"><button type="button" className="ghost" onClick={()=>setSelected(null)}>Vazgeç</button><button type="submit">Talebi gönder</button></div></form></div>}
  </>;
 }

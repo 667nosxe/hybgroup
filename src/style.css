@@ -406,3 +406,38 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
  .interest-list>div{align-items:flex-start;flex-direction:column}
  .timeline-head{align-items:flex-start;flex-direction:column;gap:2px}
 }
+
+
+/* Clickable dashboard status cards and their apartment drill-down */
+.stats>.stat-card{
+ position:relative;overflow:hidden;width:100%;min-height:107px;
+ display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+ padding:17px 19px;text-align:left;cursor:pointer;
+ background:linear-gradient(145deg,rgba(36,47,47,.98),rgba(26,34,35,.98));
+ border:1px solid var(--line);border-radius:13px;
+ color:var(--text);box-shadow:0 8px 24px rgba(0,0,0,.12);
+}
+.stats>.stat-card:before{content:"";position:absolute;top:0;left:18px;right:18px;height:1px;background:linear-gradient(90deg,transparent,rgba(196,168,115,.55),transparent)}
+.stats>.stat-card:after{content:"";position:absolute;width:90px;height:90px;right:-32px;bottom:-52px;border-radius:50%;border:1px solid rgba(196,168,115,.12);box-shadow:0 0 0 12px rgba(196,168,115,.025),0 0 0 24px rgba(196,168,115,.02)}
+.stats>.stat-card small{display:block;color:#aab4ad;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.stats>.stat-card strong{display:block;margin-top:5px;color:#f4eee0;font:800 29px/1.2 Manrope,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stats>.stat-card .stat-hint{display:block;margin-top:auto;padding-top:5px;color:#bca77c;font-size:10px;font-weight:700;letter-spacing:.04em;opacity:.86}
+.stats>.stat-card .stat-hint span{display:inline-block;margin-left:4px;font-size:12px}
+.stats>.stat-card:hover{transform:translateY(-2px);border-color:rgba(196,168,115,.62);background:linear-gradient(145deg,rgba(43,56,55,.99),rgba(27,36,36,.99));box-shadow:0 12px 26px rgba(0,0,0,.2)}
+.stats>.stat-card:active{transform:translateY(0)}
+.stats>.stat-card:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+.status-detail-backdrop{z-index:35}
+.status-detail-modal{width:min(920px,100%);max-height:90vh;display:flex;flex-direction:column}
+.status-detail-modal .section-title{flex-shrink:0;margin-bottom:12px}
+.status-detail-modal .section-title h2{margin:4px 0;font-size:19px}
+.status-detail-table{max-height:62vh;overflow:auto}
+.status-detail-table table{min-width:680px}
+.status-empty{padding:42px 16px;border:1px dashed var(--line);border-radius:10px;background:rgba(15,22,22,.35)}
+@media(max-width:760px){
+ .stats>.stat-card{min-height:110px;padding:14px}
+ .stats>.stat-card strong{font-size:25px}
+ .stats>.stat-card .stat-hint{font-size:9px}
+ .status-detail-modal{padding:16px}
+ .status-detail-table{max-height:66vh}
+ .status-detail-table table{min-width:660px}
+}
