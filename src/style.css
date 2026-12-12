@@ -964,3 +964,14 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
  .topbar{background:#e4e2dc!important}
  .workspace-main{background:#e7e5df!important}
 }
+
+/* Sold buyer and deposit details remain visible inside the apartment price card. */
+.price-main,.deposit-inline,.sold-customer-inline{display:flex;flex-direction:column;gap:4px;margin-top:7px}
+.price-main small,.deposit-inline small,.sold-customer-inline small{font-size:10px;letter-spacing:.06em;font-weight:800;color:#a9b5ad}
+.price-main b,.deposit-inline b,.sold-customer-inline b,.sold-customer-inline a{font-size:14px;font-weight:800;color:#f0dfbd;text-decoration:none;overflow-wrap:anywhere}
+.deposit-inline{padding:9px 11px;border-radius:8px;background:rgba(199,165,106,.10);margin-top:9px}
+.sold-customer-inline{padding:9px 11px;border-radius:8px;background:rgba(199,165,106,.08);margin-top:9px}
+.sold-customer-inline a{width:max-content}
+@media(max-width:760px){
+ .price-main b,.deposit-inline b,.sold-customer-inline b,.sold-customer-inline a{font-size:13px}
+}
