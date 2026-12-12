@@ -975,3 +975,17 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
 @media(max-width:760px){
  .price-main b,.deposit-inline b,.sold-customer-inline b,.sold-customer-inline a{font-size:13px}
 }
+
+@media(max-width:760px){
+ .workspace-main .inventory-table tbody tr td.price-cell.has-deposit{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  gap:8px!important;align-items:stretch!important;
+ }
+ .workspace-main .price-cell.has-deposit .price-main,
+ .workspace-main .price-cell.has-deposit .deposit-inline{
+  min-width:0!important;margin:0!important;padding:10px!important;
+  border-radius:8px!important;background:rgba(199,165,106,.09)!important;
+ }
+ .workspace-main .price-cell.has-deposit .price-main b,
+ .workspace-main .price-cell.has-deposit .deposit-inline b{font-size:13px!important;overflow-wrap:anywhere!important}
+}
