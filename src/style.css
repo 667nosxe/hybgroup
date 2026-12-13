@@ -1022,3 +1022,21 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
 .architectural-plan-unavailable{display:flex;flex-direction:column;gap:7px;padding:24px 18px;color:#26332f;font-size:13px}
 .architectural-plan-unavailable span{color:#75817c;line-height:1.5}
 @media(max-width:640px){.architectural-plan img{max-height:460px;padding:7px}.architectural-plan-heading{padding:11px 12px}}
+
+
+/* Selectable apartment schematic, explicitly not an architectural drawing */
+.floorplan-visual{margin:18px 0 22px;padding:16px;border:1px solid #d8d2c4;border-radius:16px;background:#f2efe7}
+.floorplan-visual-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;color:#263832}
+.floorplan-visual-head>div{display:flex;flex-direction:column;gap:4px}
+.floorplan-visual-head b{font-size:15px}
+.floorplan-visual-head span{font-size:12px;color:#737d76}
+.floorplan-visual-head small{font-size:10px;letter-spacing:1px;font-weight:800;color:#8c7448;border:1px solid #d6c49e;border-radius:20px;padding:5px 8px}
+.floorplan-tile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.floorplan-tile{min-height:84px;padding:12px;border:1px solid #d5d0c4;border-radius:12px;background:#fff;text-align:left;display:flex;flex-direction:column;gap:5px;color:#304139;cursor:pointer}
+.floorplan-tile b{font-size:16px}
+.floorplan-tile span{font-size:12px;color:#737d76}
+.floorplan-tile i{font-size:11px;font-style:normal;font-weight:700}
+.floorplan-tile.available i{color:#39704c}.floorplan-tile.sold i{color:#a34e46}.floorplan-tile.owner i{color:#82704d}.floorplan-tile.reserved i{color:#9b7131}
+.floorplan-tile:active{transform:scale(.985)}
+.floorplan-visual .floorplan-note{margin:13px 0 0;font-size:11px;line-height:1.5;color:#6f7972}
+@media(min-width:760px){.floorplan-tile-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
