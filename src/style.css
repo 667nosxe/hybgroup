@@ -1012,3 +1012,13 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
 .floorplan-status.reserved{background:#f2e8d6;color:#8c6c34}
 .floorplan-note{margin:18px 0 0;padding:12px 14px;border-left:3px solid #c7a56a;background:#eeebe3;color:#667069;font-size:12px;line-height:1.6}
 @media(max-width:600px){.floorplan-panel{padding:15px}.floorplan-controls{align-items:stretch}.floorplan-controls label{width:100%;justify-content:space-between}.floorplan-controls label select{flex:1}.floorplan-units{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.floorplan-unit{padding:11px}.floorplan-unit-code{font-size:15px}.floorplan-unit strong{font-size:12px}}
+
+
+/* Architectural plan drawings */
+.architectural-plan{margin:18px 0 22px;border:1px solid #e5e8e6;border-radius:14px;background:#fff;overflow:hidden}
+.architectural-plan-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid #edf0ee;color:#26332f;font-size:13px}
+.architectural-plan-heading span{color:#75817c;font-size:11px}
+.architectural-plan img{display:block;width:100%;height:auto;max-height:650px;object-fit:contain;padding:12px;background:#fff}
+.architectural-plan-unavailable{display:flex;flex-direction:column;gap:7px;padding:24px 18px;color:#26332f;font-size:13px}
+.architectural-plan-unavailable span{color:#75817c;line-height:1.5}
+@media(max-width:640px){.architectural-plan img{max-height:460px;padding:7px}.architectural-plan-heading{padding:11px 12px}}
