@@ -199,6 +199,17 @@ export default function CRM({supabase, session, profile, admin, users, items}) {
         <td><button type="button" className="small" onClick={()=>loadDetail(c)}>Detay</button></td>
       </tr>)}
     </tbody></table>{visible.length===0&&<p className="empty">Arama veya filtreye uygun müşteri bulunamadı.</p>}</div>
+    <div className="crm-mobile-cards">{visible.map(c=><article className="crm-mobile-card" key={c.id}>
+      <div className="crm-mobile-card-head"><div><b>{c.full_name}</b><small>{c.email||'E-posta yok'}</small></div><span className="crm-stage">{c.stage}</span></div>
+      <div className="crm-mobile-fields">
+        <div><small>Telefon</small><b>{c.phone||'—'}</b></div>
+        <div><small>Danışman</small><b>{assignedName(c.assigned_to)}</b></div>
+        <div><small>İlk temas</small><b>{dateText(c.first_contact_at)}</b></div>
+        <div><small>Son temas</small><b>{dateText(c.last_contact_at)}</b></div>
+        <div className={c.next_follow_up_at&&new Date(c.next_follow_up_at)<new Date()?'overdue-text':''}><small>Sonraki takip</small><b>{dateText(c.next_follow_up_at)}</b></div>
+      </div>
+      <button type="button" className="small crm-mobile-detail" onClick={()=>loadDetail(c)}>Müşteri detayını aç</button>
+    </article>)}{visible.length===0&&<p className="empty">Arama veya filtreye uygun müşteri bulunamadı.</p>}</div>
     <div className="foot">{visible.length} müşteri gösteriliyor · Danışmanlar yalnızca kendi müşteri kayıtlarını görür.</div>
     {error&&<div className="alert crm-alert">{error}<button type="button" className="ghost small" onClick={()=>setError('')}>Kapat</button></div>}
 
