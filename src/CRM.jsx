@@ -208,7 +208,10 @@ export default function CRM({supabase, session, profile, admin, users, items}) {
         <div><small>Son temas</small><b>{dateText(c.last_contact_at)}</b></div>
         <div className={c.next_follow_up_at&&new Date(c.next_follow_up_at)<new Date()?'overdue-text':''}><small>Sonraki takip</small><b>{dateText(c.next_follow_up_at)}</b></div>
       </div>
-      <button type="button" className="small crm-mobile-detail" onClick={()=>loadDetail(c)}>Müşteri detayını aç</button>
+      <div className="crm-mobile-actions">
+        <a className="whatsapp-link" href={'https://wa.me/'+String(c.phone||'').replace(/\\D/g,'').replace(/^0/,'90')} target="_blank" rel="noreferrer">WhatsApp'ta aç</a>
+        <button type="button" className="small crm-mobile-detail" onClick={()=>loadDetail(c)}>Müşteri detayını aç</button>
+      </div>
     </article>)}{visible.length===0&&<p className="empty">Arama veya filtreye uygun müşteri bulunamadı.</p>}</div>
     <div className="foot">{visible.length} müşteri gösteriliyor · Danışmanlar yalnızca kendi müşteri kayıtlarını görür.</div>
     {error&&<div className="alert crm-alert">{error}<button type="button" className="ghost small" onClick={()=>setError('')}>Kapat</button></div>}
