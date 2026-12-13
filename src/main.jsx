@@ -205,14 +205,14 @@ function App(){
    </>}
    {activePage==='floorplan'&&(()=>{
     const blockItems=items.filter(x=>String(x.block||'').trim()===planBlock&&x.unit_type!=='Dükkan');
+    const floors=[...new Set(blockItems.map(x=>String(x.floor||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr',{numeric:true}));
+    const currentFloor=planFloor&&floors.includes(planFloor)?planFloor:(floors[0]||'');
     const floorSheetPages={
       'A Blok':{'3. Bodrum':6,'2. Bodrum':7,'1. Bodrum':8,'Zemin':9,'1. Kat':10,'2. Kat':10,'3. Kat':11,'4. Kat':12,'5. Kat':12,'6. Kat':12,'7. Kat':12,'8. Kat':12,'9. Kat':13},
       'B Blok':{'2. Bodrum':1,'1. Bodrum':2,'Zemin':3,'1. Kat':4,'2. Kat':5,'3. Kat':6,'4. Kat':7,'5. Kat':8,'6. Kat':9,'7. Kat':10,'8. Kat':10,'9. Kat':11}
     };
     const floorLabel=currentFloor;
     const sheetPage=floorSheetPages[planBlock]?.[floorLabel.replace(' Kat',' Kat').replace(' Bodrum',' Bodrum')];
-    const floors=[...new Set(blockItems.map(x=>String(x.floor||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr',{numeric:true}));
-    const currentFloor=planFloor&&floors.includes(planFloor)?planFloor:(floors[0]||'');
     const floorItems=blockItems.filter(x=>String(x.floor||'').trim()===currentFloor).sort((a,b)=>String(a.code||a.unit_no).localeCompare(String(b.code||b.unit_no),'tr',{numeric:true}));
     return <><section className="page-heading"><div><div className="eyebrow">MİMARİ PROJE · 4091 ADA 3 PARSEL</div><h1>Kat planı ve daire seçimi</h1><p>Blok ve kat seç; daireye dokunarak mevcut satış kartını aç.</p></div></section>
      <section className="panel floorplan-panel">
