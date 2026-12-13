@@ -176,7 +176,7 @@ function App(){
    <button className={activePage==='requests'?'active':''} onClick={()=>{setActivePage('requests');setMobileMenuOpen(false)}}><span>⇄</span> Durum Talepleri {admin&&pending.length>0&&<i>{pending.length}</i>}</button>
    <div className="sidebar-caption">YÖNETİM</div>
    <button className={activePage==='pricing'?'active':''} onClick={()=>{setActivePage('pricing');setMobileMenuOpen(false)}}><span>₺</span> Fiyatlandırma</button>
-   <button className={activePage==='performance'?'active':''} onClick={()=>{setActivePage('performance');setMobileMenuOpen(false)}}><span>◫</span> Danışman Performansı</button>
+   
    <button className={activePage==='reports'?'active':''} onClick={()=>{setActivePage('reports');setMobileMenuOpen(false)}}><span>▤</span> Raporlar</button>
    {admin&&<button className={activePage==='history'?'active':''} onClick={()=>{setActivePage('history');setMobileMenuOpen(false)}}><span>◷</span> İşlem Geçmişi</button>}
   </nav>
