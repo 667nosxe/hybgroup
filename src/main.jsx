@@ -214,9 +214,6 @@ function App(){
        <label>Kat<select value={currentFloor} onChange={e=>setPlanFloor(e.target.value)}>{floors.map(f=><option key={f} value={f}>{f}</option>)}</select></label>
       </div>
       <div className="floorplan-summary"><b>{planBlock} · {currentFloor||'Kat seçilmedi'}</b><span>{floorItems.length} bağımsız bölüm</span></div>
-      <div className="architectural-plan">
-       {planBlock==='A Blok'?<><div className="architectural-plan-heading"><b>A Blok · Tip kat mimari planı</b><span>1–8. katlar</span></div><img src="/plans/a-typical-plan.svg" alt="A Blok tip kat mimari uygulama planı"/></>:currentFloor.toLocaleLowerCase('tr').includes('zemin')?<><div className="architectural-plan-heading"><b>B Blok · Zemin kat mimari planı</b><span>Zemin kat</span></div><img src="/plans/b-ground-plan.svg" alt="B Blok zemin kat mimari uygulama planı"/></>:<div className="architectural-plan-unavailable"><b>B Blok · {currentFloor}</b><span>Bu katın çizimi henüz ayrıştırılmadı. Yanındaki daire kartları canlı envanterden açılabilir.</span></div>}
-      </div>
       <div className="floorplan-units">{floorItems.map(x=><button type="button" key={x.id} className="floorplan-unit" onClick={()=>setApartmentDetail(x)}><span className="floorplan-unit-code">{x.code||x.unit_no}</span><span>{x.unit_type||'Konut'} · {x.net_area??'—'} m² net</span><strong>{formatPrice(x.sale_price)}</strong><i className={'floorplan-status '+(x.status==='Satıldı'?'sold':x.status==='Toprak Sahibi'?'owner':x.status==='Rezerve'||x.status==='Kapora Alındı'?'reserved':'available')}>{x.status}</i></button>)}</div>
       {!floorItems.length&&<p className="muted">Bu katta listelenecek daire bulunamadı. Blok veya kat bilgisini kontrol et.</p>}
       <p className="floorplan-note">Daire kartları canlı envanter kayıtlarından beslenir. Bir daire seçildiğinde fiyat, m², durum ve müşteri bilgileri mevcut daire kartında açılır.</p>
