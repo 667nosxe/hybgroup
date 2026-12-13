@@ -150,7 +150,15 @@ function App(){
   const escape=value=>'"'+String(value??'').replace(/"/g,'""')+'"';
   const csv='\uFEFF'+[headers,...rows].map(row=>row.map(escape).join(';')).join('\r\n');
   const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
-  const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=filename;link.click();URL.revokeObjectURL(url);
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');
+  link.href=url;
+  link.download=filename;
+  link.style.display='none';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(()=>URL.revokeObjectURL(url),1500);
  }
  function exportPrices(){
   const data=items.filter(x=>x.status!=='Toprak Sahibi').sort((a,b)=>String(a.code).localeCompare(String(b.code),'tr'));
