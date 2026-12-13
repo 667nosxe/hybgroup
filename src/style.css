@@ -1040,3 +1040,14 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
 .floorplan-tile:active{transform:scale(.985)}
 .floorplan-visual .floorplan-note{margin:13px 0 0;font-size:11px;line-height:1.5;color:#6f7972}
 @media(min-width:760px){.floorplan-tile-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* A Block sixth-floor clickable apartment layout */
+.arch-map-wrap{position:relative;width:100%;max-width:1100px;margin:14px auto 4px;background:#fff;border:1px solid #d7d9d4;border-radius:10px;overflow:hidden}
+.arch-map-image{display:block;width:100%;height:auto}
+.arch-map-hotspots{position:absolute;inset:0}
+.arch-map-hotspot{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1.5px solid rgba(50,85,68,.48);border-radius:5px;background:rgba(199,220,202,.24);color:#253b30;cursor:pointer;min-width:0;padding:2px;transition:background .15s,border-color .15s}
+.arch-map-hotspot b{font-size:clamp(10px,1.35vw,17px);font-weight:900;text-shadow:0 1px 2px #fff}
+.arch-map-hotspot small{font-size:clamp(7px,.8vw,10px);font-weight:800;opacity:.9;text-shadow:0 1px 2px #fff}
+.arch-map-hotspot:hover{background:rgba(199,165,106,.48);border-color:#987747;z-index:2}
+.arch-map-hotspot.sold{background:rgba(180,91,83,.25);border-color:#a65c55}.arch-map-hotspot.owner{background:rgba(199,165,106,.38);border-color:#a17d43}.arch-map-hotspot.reserved{background:rgba(218,174,92,.35);border-color:#b88b3e}
+@media(max-width:640px){.arch-map-hotspot small{display:none}.arch-map-hotspot{border-width:1px}.arch-map-wrap{margin-left:-5px;margin-right:-5px;width:calc(100% + 10px)}}
