@@ -1051,3 +1051,22 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
 .arch-map-hotspot:hover{background:rgba(199,165,106,.48);border-color:#987747;z-index:2}
 .arch-map-hotspot.sold{background:rgba(180,91,83,.25);border-color:#a65c55}.arch-map-hotspot.owner{background:rgba(199,165,106,.38);border-color:#a17d43}.arch-map-hotspot.reserved{background:rgba(218,174,92,.35);border-color:#b88b3e}
 @media(max-width:640px){.arch-map-hotspot small{display:none}.arch-map-hotspot{border-width:1px}.arch-map-wrap{margin-left:-5px;margin-right:-5px;width:calc(100% + 10px)}}
+
+
+/* CRM: compact mobile cards replace the wide horizontally-scrolling table */
+.crm-mobile-cards{display:none}
+@media(max-width:760px){
+ .crm-panel>.tablewrap{display:none}
+ .crm-mobile-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px;min-width:0}
+ .crm-mobile-card{min-width:0;padding:13px;border:1px solid #354140;border-radius:11px;background:#192322}
+ .crm-mobile-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid #354140}
+ .crm-mobile-card-head>div{display:grid;gap:3px;min-width:0}
+ .crm-mobile-card-head>div>b{font-size:15px;color:#f3eee3;overflow-wrap:anywhere}
+ .crm-mobile-card-head>div>small{font-size:11px;color:#9eaaa5;overflow-wrap:anywhere}
+ .crm-mobile-card-head .crm-stage{flex:0 0 auto;max-width:46%;white-space:normal;text-align:center;font-size:10px;padding:4px 6px}
+ .crm-mobile-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px;padding:11px 0}
+ .crm-mobile-fields>div{display:grid;gap:3px;min-width:0}
+ .crm-mobile-fields small{font-size:9px;font-weight:800;letter-spacing:.05em;color:#9eaaa5;text-transform:uppercase}
+ .crm-mobile-fields b{font-size:12px;line-height:1.35;color:#e8e9e5;overflow-wrap:anywhere}
+ .crm-mobile-detail{width:100%;min-height:36px}
+}
