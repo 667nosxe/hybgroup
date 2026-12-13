@@ -1070,3 +1070,10 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
  .crm-mobile-fields b{font-size:12px;line-height:1.35;color:#e8e9e5;overflow-wrap:anywhere}
  .crm-mobile-detail{width:100%;min-height:36px}
 }
+
+@media(max-width:760px){
+ .crm-mobile-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .crm-mobile-actions .whatsapp-link,.crm-mobile-actions .crm-mobile-detail{display:flex;align-items:center;justify-content:center;min-height:38px;box-sizing:border-box;text-align:center;text-decoration:none;font-size:12px;font-weight:800;border-radius:8px}
+ .crm-mobile-actions .whatsapp-link{padding:8px 10px;background:#1d7650;color:#fff;border:1px solid #2b9367}
+ .crm-mobile-actions .crm-mobile-detail{width:100%}
+}
