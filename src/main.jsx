@@ -84,7 +84,7 @@ function App(){
   const p=await supabase.from('profiles').select('id,full_name,role').eq('id',session.user.id).single();
   if(p.error){setError('Kullanıcı profili okunamadı: '+p.error.message);setLoading(false);return;}
   setProfile(p.data);
-  const a=await supabase.from('apartments').select('id,code,block,floor,unit_no,unit_type,gross_area,net_area,location_note,owner_name,sale_price,status,updated_at,customer_first_name,customer_last_name,customer_phone,customer_email,customer_note,customer_updated_at,deposit_amount,base_unit_price,frontage_selection,frontage_factor,view_type,view_factor,floor_group,floor_premium,elevation_m,extra_premium').order('code');
+  const a=await supabase.from('apartments').select('id,code,block,floor,unit_no,unit_type,gross_area,net_area,location_note,owner_name,sale_price,status,updated_at,customer_first_name,customer_last_name,customer_phone,customer_email,customer_note,customer_updated_at,deposit_amount,base_unit_price,frontage_selection,frontage_factor,view_type,view_factor,floor_group,floor_premium,elevation_m,extra_premium,remaining_balance,workbook_note,sun_orientation,road_noise,privacy_level,balcony_terrace').order('code');
   if(a.error)setError(a.error.message);else setItems(a.data||[]);
   const r=await supabase.from('status_change_requests').select('*').order('created_at',{ascending:false}).limit(200);
   if(!r.error)setRequests(r.data||[]); else if(!String(r.error.message).includes('status_change_requests')) setError(r.error.message);
