@@ -147,11 +147,12 @@ function App(){
   if(error){setError('Fiyat güncellenemedi: '+error.message);return}
   await load();
  }
- function exportExcel(filename,headers,rows){
+ function exportExcel(filename,headers,rows,summaryRows=[]){
   const title=filename.includes('fiyat')?'HYB GROUP  |  DAİRE FİYAT LİSTESİ':'HYB GROUP  |  SATIŞ RAPORU';
   const subtitle='PENDİK ÇINARDERE · 4091 ADA 3 PARSEL  |  Oluşturulma: '+new Date().toLocaleString('tr-TR');
-  const worksheet=XLSX.utils.aoa_to_sheet([[title],[subtitle],[],headers,...rows]);
-  const lastRow=rows.length+4;
+  const headerRow=3+summaryRows.length;
+  const worksheet=XLSX.utils.aoa_to_sheet([[title],[subtitle],[],...summaryRows,headers,...rows]);
+  const lastRow=rows.length+headerRow+1;
   const lastCol=headers.length-1;
   worksheet['!merges']=[{s:{r:0,c:0},e:{r:0,c:lastCol}},{s:{r:1,c:0},e:{r:1,c:lastCol}}];
   worksheet['!cols']=headers.map((h,i)=>({wch:Math.min(34,Math.max(String(h).length+4,...rows.map(r=>String(r[i]??'').length+2),13))}));
@@ -163,10 +164,10 @@ function App(){
    if(titleCell)titleCell.s={fill:{fgColor:{rgb:'172B4D'}},font:{name:'Aptos Display',sz:16,bold:true,color:{rgb:'FFFFFF'}},alignment:{vertical:'center'}};
    const subCell=worksheet[XLSX.utils.encode_cell({r:1,c:col})];
    if(subCell)subCell.s={fill:{fgColor:{rgb:'243B5A'}},font:{name:'Aptos',sz:10,color:{rgb:'E7D6B0'}},alignment:{vertical:'center'}};
-   const head=worksheet[XLSX.utils.encode_cell({r:3,c:col})];
+   const head=worksheet[XLSX.utils.encode_cell({r:headerRow,c:col})];
    if(head)head.s={fill:{fgColor:{rgb:'C6A96B'}},font:{name:'Aptos',sz:10,bold:true,color:{rgb:'172B4D'}},alignment:{horizontal:'center',vertical:'center',wrapText:true},border};
   }
-  for(let r=4;r<lastRow;r++)for(let col=0;col<=lastCol;col++){
+  for(let r=headerRow+1;r<lastRow;r++)for(let col=0;col<=lastCol;col++){
    const ref=XLSX.utils.encode_cell({r,c:col}),cell=worksheet[ref];
    if(!cell)continue;
    cell.s={fill:{fgColor:{rgb:r%2===0?'F3F6FA':'FFFFFF'}},font:{name:'Aptos',sz:10,color:{rgb:'243247'}},alignment:{vertical:'center'},border};
@@ -175,7 +176,7 @@ function App(){
    if(header.includes('m2')||header.includes('m²')){cell.s.numFmt='#,##0.00';cell.s.alignment={horizontal:'right',vertical:'center'}}
    if(header==='durum'){cell.s.font={name:'Aptos',sz:10,bold:true,color:{rgb:'8A6A2F'}}}
   }
-  worksheet['!rows']=[{hpt:32},{hpt:22},{hpt:9},{hpt:28},...rows.map(()=>({hpt:22}))];
+  worksheet['!rows']=[{hpt:32},{hpt:22},{hpt:9},...summaryRows.map(()=>({hpt:22})),{hpt:28},...rows.map(()=>({hpt:22}))];
   const workbook=XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(workbook,worksheet,filename.includes('fiyat')?'Fiyat Listesi':'Satış Raporu');
   XLSX.writeFile(workbook,filename,{bookType:'xlsx',compression:true});
@@ -196,7 +197,7 @@ function App(){
    [],
    ['SIRALAMA','Daire','Blok','Kat','Tip','Net m²','Brüt m²','Satış Fiyatı','Brüt m² Birim Fiyat','Durum']
   ];
-  exportExcel('HYB-fiyat-listesi.xlsx',summary[summary.length-1],rows);
+  exportExcel('HYB-fiyat-listesi.xlsx',summary[summary.length-1],rows,summary.slice(0,-1));
  }
  function exportReport(){
   const statuses=['Satışta','Görüşmede','Rezerve','Kapora Alındı','Satıldı','Toprak Sahibi'];
