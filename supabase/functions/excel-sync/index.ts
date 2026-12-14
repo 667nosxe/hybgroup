@@ -6,167 +6,96 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-excel-sync-secret",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
-
-type ApartmentRow = {
-  code: string;
-  block: string;
-  floor: string | null;
-  unit_no: string;
-  unit_type: string | null;
-  gross_area: number | null;
-  net_area: number | null;
-  location_note: string | null;
-  owner_name: string | null;
-  sale_price: number | null;
-};
-
-function textValue(value: unknown, max = 500): string | null {
-  if (value === null || value === undefined || value === "") return null;
-  const valueText = String(value).trim();
-  return valueText ? valueText.slice(0, max) : null;
+const allowedStatuses = new Set(["Toprak Sahibi", "Satışta", "Görüşmede", "Rezerve", "Kapora Alındı", "Satıldı"]);
+function txt(v: unknown, max=500): string | null {
+  if (v === null || v === undefined || v === "") return null;
+  const s = String(v).trim();
+  return s ? s.slice(0,max) : null;
 }
-
-function numberValue(value: unknown): number | null {
-  if (value === null || value === undefined || value === "") return null;
-  const parsed = typeof value === "number" ? value : Number(String(value).replace(",", "."));
-  return Number.isFinite(parsed) ? parsed : null;
+function num(v: unknown): number | null {
+  if (v === null || v === undefined || v === "") return null;
+  const n = typeof v === "number" ? v : Number(String(v).replace(/\./g,"").replace(",","."));
+  return Number.isFinite(n) ? n : null;
 }
-
+function lookup(sheet: XLSX.WorkSheet, keyCol: number, valueCol: number, start: number, end: number) {
+  const map = new Map<string,number>();
+  for (let r=start;r<=end;r++) {
+    const k=txt(sheet[XLSX.utils.encode_cell({r:r-1,c:keyCol-1})]?.v);
+    const v=num(sheet[XLSX.utils.encode_cell({r:r-1,c:valueCol-1})]?.v);
+    if(k && v!==null) map.set(k,v);
+  }
+  return map;
+}
+function floorGroup(floor: string | null): string | null {
+  if(!floor) return null;
+  if(floor.includes("Bodrum")) return "Bodrum";
+  if(floor==="Zemin") return "Zemin";
+  const n=Number.parseInt(floor,10);
+  if(!Number.isFinite(n)) return null;
+  return n<=3 ? "1–3. Kat" : n<=6 ? "4–6. Kat" : "7–9. Kat";
+}
 Deno.serve(async (req: Request) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
-  if (req.method !== "POST") {
-    return new Response(JSON.stringify({ error: "Only POST is supported." }), {
-      status: 405, headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
-  }
-
-  const supabaseUrl = Deno.env.get("SUPABASE_URL");
-  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  if (!supabaseUrl || !serviceKey) {
-    return new Response(JSON.stringify({ error: "Server configuration is incomplete." }), {
-      status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
-  }
-
-  const supabase = createClient(supabaseUrl, serviceKey, {
-    auth: { autoRefreshToken: false, persistSession: false },
-  });
-
+  if(req.method==="OPTIONS") return new Response("ok",{headers:corsHeaders});
+  const json=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{...corsHeaders,"Content-Type":"application/json"}});
+  if(req.method!=="POST") return json({error:"Only POST is supported."},405);
+  const url=Deno.env.get("SUPABASE_URL"), serviceKey=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if(!url||!serviceKey) return json({error:"Server configuration is incomplete."},500);
+  const supabase=createClient(url,serviceKey,{auth:{autoRefreshToken:false,persistSession:false}});
   try {
-    const secret = req.headers.get("x-excel-sync-secret") ?? "";
-    if (!secret) {
-      return new Response(JSON.stringify({ error: "Missing sync secret." }), {
-        status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-
-    const { data: validSecret, error: secretError } = await supabase.rpc(
-      "verify_excel_sync_secret", { p_secret: secret },
-    );
-    if (secretError) throw secretError;
-    if (validSecret !== true) {
-      return new Response(JSON.stringify({ error: "Invalid sync secret." }), {
-        status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-
-    const bytes = new Uint8Array(await req.arrayBuffer());
-    if (bytes.length < 500 || bytes.length > 10_000_000) {
-      return new Response(JSON.stringify({ error: "Workbook size is invalid." }), {
-        status: 422, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-    if (bytes[0] !== 0x50 || bytes[1] !== 0x4b) {
-      return new Response(JSON.stringify({ error: "Body must be the raw .xlsx file content." }), {
-        status: 415, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-
-    const workbook = XLSX.read(bytes, { type: "array" });
-    const sheet = workbook.Sheets["Daireler"];
-    if (!sheet) {
-      return new Response(JSON.stringify({ error: "Daireler sheet was not found." }), {
-        status: 422, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-
-    const matrix = XLSX.utils.sheet_to_json<unknown[]>(sheet, {
-      header: 1, range: "A3:W158", defval: null, raw: true,
-    });
-    const dataRows = matrix.slice(1).filter((row) => row && textValue(row[0], 20));
-    if (dataRows.length < 100 || dataRows.length > 200) {
-      return new Response(JSON.stringify({ error: "Unexpected apartment row count; sync cancelled." }), {
-        status: 422, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-
-    const rows: ApartmentRow[] = dataRows.map((row) => {
-      const unitRaw = row[3];
-      const unitString = unitRaw === null || unitRaw === undefined
-        ? "" : String(unitRaw).trim();
-      const unitNo = /^\d+$/.test(unitString) ? unitString.padStart(3, "0") : unitString;
+    const secret=req.headers.get("x-excel-sync-secret")??"";
+    if(!secret) return json({error:"Missing sync secret."},401);
+    const {data:valid,error:secretError}=await supabase.rpc("verify_excel_sync_secret",{p_secret:secret});
+    if(secretError) throw secretError;
+    if(valid!==true) return json({error:"Invalid sync secret."},401);
+    const bytes=new Uint8Array(await req.arrayBuffer());
+    if(bytes.length<500||bytes.length>10_000_000) return json({error:"Workbook size is invalid."},422);
+    if(bytes[0]!==0x50||bytes[1]!==0x4b) return json({error:"Body must be raw XLSX bytes."},415);
+    const wb=XLSX.read(bytes,{type:"array"});
+    const sheet=wb.Sheets["Daireler"], settings=wb.Sheets["Şerefiye Ayarları"];
+    if(!sheet||!settings) return json({error:"Daireler or Şerefiye Ayarları sheet missing."},422);
+    const basePrice=num(settings["B3"]?.v);
+    if(basePrice===null||basePrice<=0) return json({error:"Şerefiye Ayarları!B3 base price is invalid."},422);
+    const sunMap=lookup(settings,11,12,5,12), roadMap=lookup(settings,14,15,5,9);
+    const privacyMap=lookup(settings,17,18,5,7), balconyMap=lookup(settings,20,21,5,8);
+    const matrix=XLSX.utils.sheet_to_json<unknown[]>(sheet,{header:1,range:"A3:AC158",defval:null,raw:true});
+    const dataRows=matrix.slice(1).filter(r=>r&&txt(r[0],20));
+    if(dataRows.length!==155) return json({error:`Expected 155 apartment rows; found ${dataRows.length}. No rows changed.`},422);
+    const rows=dataRows.map(r=>{
+      const code=String(r[0]??"").trim().toUpperCase();
+      const floor=txt(r[2],80), status=txt(r[8],40);
+      const sun=txt(r[24],100), road=txt(r[25],100), privacy=txt(r[26],100), balcony=txt(r[27],100);
+      const floorPremium=num(r[16])??0, frontageFactor=num(r[18])??0, viewFactor=num(r[20])??0;
+      const extraPremium=num(r[28]) ?? ((sunMap.get(sun??"")??0)+(roadMap.get(road??"")??0)+(privacyMap.get(privacy??"")??0)+(balconyMap.get(balcony??"")??0));
+      const deposit=num(r[11])??0;
+      const gross=num(r[5]);
+      const calculatedSale=gross===null?null:Math.round(gross*basePrice*(1+floorPremium+frontageFactor+viewFactor+extraPremium)*100)/100;
       return {
-        code: String(row[0] ?? "").trim().toUpperCase(),
-        block: String(row[1] ?? "").trim(),
-        floor: textValue(row[2], 80),
-        unit_no: unitNo,
-        unit_type: textValue(row[4], 40),
-        gross_area: numberValue(row[5]),
-        net_area: numberValue(row[6]),
-        location_note: textValue(row[7], 600),
-        // Column N: Müşteri / Malik.
-        owner_name: textValue(row[13], 200),
-        // Column W: Şerefiyeli Toplam Fiyat (TL); K currently matches this value for all 155 units.
-        sale_price: numberValue(row[22]),
+        code, block:txt(r[1],40), floor, unit_no:String(r[3]??"").trim().padStart(3,"0"),
+        unit_type:txt(r[4],40), gross_area:gross, net_area:num(r[6]), location_note:txt(r[7],600),
+        status, owner_name:txt(r[13],200), workbook_note:txt(r[14],1000),
+        base_unit_price:basePrice, sale_price:calculatedSale, deposit_amount:deposit,
+        remaining_balance:calculatedSale===null?null:Math.round((calculatedSale-deposit)*100)/100,
+        floor_group:floorGroup(floor), floor_premium:floorPremium,
+        frontage_selection:txt(r[17],120), frontage_factor:frontageFactor,
+        view_type:txt(r[19],120), view_factor:viewFactor, elevation_m:num(r[23]),
+        sun_orientation:sun, road_noise:road, privacy_level:privacy, balcony_terrace:balcony,
+        extra_premium:extraPremium,
       };
     });
-
-    const codes = rows.map((row) => row.code);
-    const invalid = rows.find((row) =>
-      !/^[AB]-\d{3}$/.test(row.code) ||
-      !["A Blok", "B Blok"].includes(row.block) ||
-      !row.unit_no
-    );
-    if (invalid) {
-      return new Response(JSON.stringify({ error: "Invalid apartment code, block, or unit number. No rows were changed." }), {
-        status: 422, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-    if (new Set(codes).size !== codes.length) {
-      return new Response(JSON.stringify({ error: "Duplicate apartment codes found. No rows were changed." }), {
-        status: 422, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-
-    // Whitelist safe inventory fields plus the approved sale price. Status and personal/commercial transaction fields remain untouched.
-    const { data, error } = await supabase
-      .from("apartments")
-      .upsert(rows, { onConflict: "code" })
-      .select("code");
-    if (error) throw error;
-
-    const count = data?.length ?? 0;
+    const invalid=rows.find(r=>!/^([AB])-\d{3}$/.test(r.code)||!["A Blok","B Blok"].includes(r.block??"")||!r.unit_no||!allowedStatuses.has(r.status??""));
+    if(invalid) return json({error:`Invalid code, block, unit number or status at ${invalid.code||"unknown"}. No rows changed.`},422);
+    if(new Set(rows.map(r=>r.code)).size!==rows.length) return json({error:"Duplicate apartment codes. No rows changed."},422);
+    const {data,error}=await supabase.from("apartments").upsert(rows,{onConflict:"code"}).select("code");
+    if(error) throw error;
+    const count=data?.length??0;
     await supabase.from("excel_sync_runs").insert({
-      rows_received: rows.length, rows_upserted: count, status: "success",
-      message: "Daireler sheet synced, including owner_name and sale_price; apartment status, transaction customer details, deposits, notes, and valuation inputs were not changed.",
+      rows_received:rows.length,rows_upserted:count,status:"success",
+      message:"Full Daireler A:AC sync: inventory, status, owner, workbook notes, deposit/balance, base price, floor/frontage/view/elevation and feature premiums."
     });
-
-    return new Response(JSON.stringify({
-      success: true, rows_received: rows.length, rows_upserted: count,
-      synced_fields: ["inventory", "owner_name", "sale_price"],
-      protected_fields: ["status", "transaction_customer", "deposit", "remaining_balance", "notes", "valuation_inputs"],
-    }), {
-      status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "Unexpected synchronization error.";
-    try {
-      await supabase.from("excel_sync_runs").insert({
-        rows_received: 0, rows_upserted: 0, status: "failed", message: message.slice(0, 1000),
-      });
-    } catch (_) {}
-    return new Response(JSON.stringify({ error: message }), {
-      status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+    return json({success:true,rows_received:rows.length,rows_upserted:count,synced_fields:Object.keys(rows[0]??{}).filter(k=>k!=="code")});
+  } catch(e) {
+    const message=e instanceof Error?e.message:"Unexpected synchronization error.";
+    try { await supabase.from("excel_sync_runs").insert({rows_received:0,rows_upserted:0,status:"failed",message:message.slice(0,1000)}); } catch {}
+    return json({error:message},500);
   }
 });
