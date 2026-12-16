@@ -69,6 +69,7 @@ const buildingGroups={};
 const wallMeshes={};
 const labelSprites=[];
 const unitSprites=[];
+const unitMarkers=[];
 const unitButtons=[];
 const pickables=[];
 const floorMaterial=new THREE.MeshStandardMaterial({color:0xbdb7a9,roughness:.95,side:THREE.DoubleSide});
@@ -169,13 +170,14 @@ let currentFloor='199',selected=null,wallVisible=true,labelsVisible=true;
 function addUnits(){
  const list=document.querySelector('#units');list.innerHTML='';
  unitSprites.forEach(o=>{o.parent?.remove(o);o.material.map?.dispose();o.material.dispose();});
- unitSprites.length=0;pickables.length=0;unitButtons.length=0;
+ unitMarkers.forEach(o=>o.parent?.remove(o));
+ unitSprites.length=0;unitMarkers.length=0;pickables.length=0;unitButtons.length=0;
  const rows=CAD.f[currentFloor].map(row=>({block:row[0],number:row[1],x:row[2]/100,y:row[3]/100,type:TYPES[currentFloor][row[0]][row[1]]||''}));
  rows.sort((a,b)=>a.block.localeCompare(b.block)||a.number-b.number);
  rows.forEach(u=>{
   const group=buildingGroups[u.block];
   const marker=new THREE.Mesh(new THREE.CircleGeometry(.19,24),new THREE.MeshStandardMaterial({color:0xc9a875,roughness:.5}));
-  marker.rotation.x=-Math.PI/2;marker.position.set(u.x,.105,-u.y);marker.userData.unit=u;group.add(marker);pickables.push(marker);
+  marker.rotation.x=-Math.PI/2;marker.position.set(u.x,.105,-u.y);marker.userData.unit=u;group.add(marker);unitMarkers.push(marker);pickables.push(marker);
   const tag=sprite(String(u.number),.78,.42,'#172224','#c9a875','#ffffff');
   tag.position.set(u.x,.34,-u.y);tag.userData.unit=u;group.add(tag);unitSprites.push(tag);
   const btn=document.createElement('button');
@@ -205,6 +207,7 @@ function applyFilter(){
 function applyLabels(){
  labelSprites.forEach(o=>o.visible=labelsVisible);
  unitSprites.forEach(o=>o.visible=labelsVisible);
+ unitMarkers.forEach(o=>o.visible=labelsVisible);
 }
 function resetCamera(topOnly){
  controls.target.set(sceneCenterX,0,sceneCenterZ);
