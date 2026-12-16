@@ -217,6 +217,7 @@ function App(){
    <button className={activePage==='overview'?'active':''} onClick={()=>{setActivePage('overview');setMobileMenuOpen(false)}}><span>⌂</span> Genel Bakış</button>
    <button className={activePage==='inventory'?'active':''} onClick={()=>{setActivePage('inventory');setMobileMenuOpen(false)}}><span>▦</span> Daire Envanteri</button>
    <button className={activePage==='floorplan'?'active':''} onClick={()=>{setActivePage('floorplan');setMobileMenuOpen(false)}}><span>⌗</span> Kat Planı</button>
+   <button className={activePage==='3dmodel'?'active':''} onClick={()=>{setActivePage('3dmodel');setMobileMenuOpen(false)}}><span>◈</span> 3D Kat Modeli</button>
    <button className={activePage==='customers'?'active':''} onClick={()=>{setActivePage('customers');setMobileMenuOpen(false)}}><span>♙</span> Müşteriler <i>CRM</i></button>
    <button className={activePage==='requests'?'active':''} onClick={()=>{setActivePage('requests');setMobileMenuOpen(false)}}><span>⇄</span> Durum Talepleri {admin&&pending.length>0&&<i>{pending.length}</i>}</button>
    <div className="sidebar-caption">YÖNETİM</div>
@@ -229,9 +230,10 @@ function App(){
   <div className="sidebar-bottom"><div className="sidebar-user"><div className="avatar">{(profile?.full_name||'H').slice(0,1).toLocaleUpperCase('tr')}</div><div><b>{profile?.full_name||session.user.email}</b><small>{admin?'Yönetici':'Danışman'}</small></div></div><button className="sidebar-logout" onClick={()=>supabase.auth.signOut()}>Çıkış yap ↗</button></div>
  </aside>
  <div className="workspace">
-  <header className="topbar"><button type="button" className="mobile-menu-toggle" onClick={()=>setMobileMenuOpen(v=>!v)} aria-label="Menüyü aç veya kapat">☰</button><div><div className="eyebrow">HYB GROUP · PENDİK 4091 ADA 3 PARSEL</div><b>{({overview:'Genel Bakış',inventory:'Daire Envanteri',customers:'Müşteri Yönetimi',requests:'Durum Talepleri',pricing:'Fiyatlandırma',performance:'Satış Performansı',premiumAudit:'Şerefiye Denetimi',reports:'Raporlar',history:'İşlem Geçmişi',floorplan:'Kat Planı'})[activePage]}</b></div><div className="topbar-user">{profile?.full_name||session.user.email} <span>· {admin?'Yönetici':'Danışman'}</span></div></header>
+  <header className="topbar"><button type="button" className="mobile-menu-toggle" onClick={()=>setMobileMenuOpen(v=>!v)} aria-label="Menüyü aç veya kapat">☰</button><div><div className="eyebrow">HYB GROUP · PENDİK 4091 ADA 3 PARSEL</div><b>{({overview:'Genel Bakış',inventory:'Daire Envanteri',customers:'Müşteri Yönetimi',requests:'Durum Talepleri',pricing:'Fiyatlandırma',performance:'Satış Performansı',premiumAudit:'Şerefiye Denetimi',reports:'Raporlar',history:'İşlem Geçmişi',floorplan:'Kat Planı',3dmodel:'3D Kat Modeli'})[activePage]}</b></div><div className="topbar-user">{profile?.full_name||session.user.email} <span>· {admin?'Yönetici':'Danışman'}</span></div></header>
   <main className="workspace-main">
    {error&&<div className="alert">{error}</div>}
+   {activePage==='3dmodel'&&<section className="panel" style={{padding:0,overflow:'hidden',height:'calc(100vh - 150px)',minHeight:520}}><iframe title="199–202 kotu tam kat interaktif 3D modeli" src="/199-kot-tam-kat-3d.html" style={{display:'block',width:'100%',height:'100%',border:0,background:'#101719'}} allow="fullscreen"/></section>}
    {activePage==='overview'&&<>
     <section className="page-heading"><div><div className="eyebrow">PROJE YÖNETİMİ</div><h1>Satış operasyonları</h1><p>Projenin satış durumunu ve günlük operasyonları buradan takip et.</p></div><div className="page-tag"><span className="page-tag-dot"></span>Canlı portföy</div></section>
     <ProjectFeature/>
