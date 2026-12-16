@@ -70,7 +70,10 @@ for(const floor of ['199','202']) for(const row of CAD.f[floor]){
 const AGUnits={}, AHighUnits={}, BUnits={}, B9Units={};
 for(const row of CAD.f['199']){
  if(row[0]==='A') AGUnits[String(row[1]-10)]=[row[2],row[3]];
- if(row[0]==='B') BUnits[String(row[1]-5)]=[row[2],row[3]];
+ if(row[0]==='B'){
+  BUnits[String(row[1])]=[row[2],row[3]];
+  BUnits[String(row[1]-5)]=[row[2],row[3]];
+ }
 }
 for(const row of CAD.f['202']){
  if(row[0]==='A'){
