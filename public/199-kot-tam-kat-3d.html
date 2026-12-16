@@ -2,7 +2,7 @@
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HYB GROUP · 199–202 Kot Tam Kat 3D</title>
 <style>
 :root{color-scheme:dark;--bg:#101719;--panel:#192326;--line:#354447;--gold:#c9a875;--muted:#aab5b3}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f1f3ef;font:14px Inter,system-ui,Arial;overflow:hidden}.app{height:100vh;display:grid;grid-template-columns:290px 1fr}.side{padding:18px;background:linear-gradient(180deg,#1b2729,#111719);border-right:1px solid var(--line);overflow:auto}.brand{color:var(--gold);font-size:10px;letter-spacing:2px;font-weight:800}.side h1{font-size:21px;line-height:1.2;margin:10px 0}.muted{color:var(--muted);font-size:12px;line-height:1.5}.stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:16px 0}.stats div{padding:10px;background:#222e30;border:1px solid var(--line);border-radius:9px}.stats b{display:block;color:#e7d1a9;font-size:17px}.stats small{font-size:10px;color:var(--muted)}label{display:block;color:#c2cbc7;font-size:10px;letter-spacing:1px;text-transform:uppercase;margin:15px 0 6px}button,select{width:100%;margin:3px 0;padding:10px;background:#222e30;color:#f1f3ef;border:1px solid #435457;border-radius:8px;font:inherit;cursor:pointer}button:hover{border-color:var(--gold)}.row{display:grid;grid-template-columns:1fr 1fr;gap:5px}.units{display:grid;grid-template-columns:1fr 1fr;gap:4px}.units button{font-size:10px;text-align:left;padding:8px}.view{position:relative;min-width:0}canvas{width:100%;height:100%;display:block}.pill{position:absolute;top:14px;left:14px;background:#10191bdd;border:1px solid #39494b;border-radius:8px;padding:9px 12px;font-size:11px}.hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#10191bdd;border:1px solid #39494b;border-radius:8px;padding:8px 12px;font-size:10px;color:#c5cfca;white-space:nowrap}.detail{display:none;position:absolute;right:14px;bottom:48px;width:240px;padding:13px;background:#172224ed;border:1px solid #465457;border-radius:10px}.detail h3{margin:0 0 6px;color:#e7d1a9}.detail p{font-size:11px;color:#c0cbc6;line-height:1.5}@media(max-width:760px){.app{grid-template-columns:1fr;grid-template-rows:42vh 58vh}.view{grid-row:1}.side{grid-row:2;padding:10px}.side h1{font-size:16px}.stats{margin:7px 0}.hint{font-size:9px;bottom:5px}.detail{bottom:35px}}
-</style></head><body><div class="app"><aside class="side"><div class="brand">HYB GROUP</div><h1>199.00–202.00 Kotu<br>Tam Kat 3D Modeli</h1><div class="muted">Pendik 4091 Ada 3 Parsel · A Blok 1–2 ve B Blok 7–8</div><div class="stats"><div><b>1.836,50 m²</b><small>Toplam kat alanı</small></div><div><b>2 blok</b><small>A + B blok</small></div><div><b>14</b><small>Etiketli daire</small></div><div><b>199–202</b><small>Kot aralığı</small></div></div><label>Görünüm</label><div class="row"><button id="whole">Tüm kat</button><button id="top">Üstten plan</button><button id="walls">Duvarları gizle</button><button id="labels">Etiketleri gizle</button></div><label>Blok filtresi</label><select id="block"><option value="all">A + B Blok birlikte</option><option value="A">Yalnız A Blok</option><option value="B">Yalnız B Blok</option></select><label>Daire seç · odaklan</label><div class="units" id="units"></div><p class="muted">Model, mimari paftadaki blok yerleşimini esas alan konsept 3D kütledir. İç duvarlar ve mobilyalar temsili olup CAD ölçüsünde uygulama çizimi değildir. 3D görüntü için internet bağlantısı gerekir.</p></aside><main class="view"><canvas id="view"></canvas><div class="pill">199.00–202.00 KOTU · TAM KAT</div><div class="hint">Sol tuş: döndür · Tekerlek: yakınlaştır · Daireye tıkla: seç</div><div class="detail" id="detail"><h3 id="dtitle"></h3><p id="ddesc"></p><button id="focus">Daireye odaklan</button></div></main></div>
+</style></head><body><div class="app"><aside class="side"><div class="brand">HYB GROUP</div><h1>199.00–202.00 Kotu<br>Tam Kat 3D Modeli</h1><div class="muted">Pendik 4091 Ada 3 Parsel · A Blok 1–2 ve B Blok 7–8</div><div class="stats"><div><b>1.836,50 m²</b><small>Toplam kat alanı</small></div><div><b>2 blok</b><small>A + B blok</small></div><div><b>15</b><small>Seçili kotta daire</small></div><div><b>199–202</b><small>Kot aralığı</small></div></div><label>Görünüm</label><div class="row"><button id="whole">Tüm kat</button><button id="top">Üstten plan</button><button id="walls">Duvarları gizle</button><button id="labels">Etiketleri gizle</button></div><label>Kot seçimi</label><select id="floor"><option value="199">199.00 kotu · A1 / B7</option><option value="202">202.00 kotu · A2 / B8</option></select><label>Blok filtresi</label><select id="block"><option value="all">A + B Blok birlikte</option><option value="A">Yalnız A Blok</option><option value="B">Yalnız B Blok</option></select><label>Daire seç · odaklan</label><div class="units" id="units"></div><p class="muted">Model, mimari paftadaki blok yerleşimini esas alan konsept 3D kütledir. İç duvarlar ve mobilyalar temsili olup CAD ölçüsünde uygulama çizimi değildir. 3D görüntü için internet bağlantısı gerekir.</p></aside><main class="view"><canvas id="view"></canvas><div class="pill">199.00–202.00 KOTU · TAM KAT</div><div class="hint">Sol tuş: döndür · Tekerlek: yakınlaştır · Daireye tıkla: seç</div><div class="detail" id="detail"><h3 id="dtitle"></h3><p id="ddesc"></p><button id="focus">Daireye odaklan</button></div></main></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
@@ -14,22 +14,68 @@ const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamp
 scene.add(new THREE.HemisphereLight(0xdde9ee,0x303b37,2));const sun=new THREE.DirectionalLight(0xffe5c2,2.3);sun.position.set(-15,28,18);sun.castShadow=true;scene.add(sun);
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(100,80),new THREE.MeshStandardMaterial({color:0x202a2b,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.25;scene.add(ground);const grid=new THREE.GridHelper(70,70,0x3a4948,0x293433);grid.position.y=-.23;scene.add(grid);
 const root=new THREE.Group();scene.add(root);const units=[];
-const data=[
-{id:'A5',b:'A',t:'3+1 A5',x:-14,z:-10,w:7.3,d:5.1,c:0xd9a94f},{id:'A2-2',b:'A',t:'2+1 A2',x:-6.2,z:-10,w:5.8,d:5.1,c:0x65b8df},{id:'A1-1',b:'A',t:'3+1 A1',x:1.1,z:-10,w:7.2,d:5.1,c:0xc77bc7},{id:'A3',b:'A',t:'3+1 A3',x:9.1,z:-10,w:7.1,d:5.1,c:0x62c6bd},{id:'A6',b:'A',t:'3+1 A6',x:-14,z:-3.6,w:5.2,d:6.3,c:0xe1d36b},{id:'A1-2',b:'A',t:'1+1 A1',x:-5.8,z:-3.4,w:5.1,d:4.9,c:0x64b4e1},{id:'A2-3',b:'A',t:'3+1 A2',x:1.2,z:-3.4,w:7.2,d:4.9,c:0xd27bc5},{id:'A1-3',b:'A',t:'3+1 A1',x:-12.3,z:4,w:6.1,d:6,c:0x72c98c},{id:'A1-4',b:'A',t:'3+1 A1',x:-5.6,z:4,w:6.1,d:6,c:0x72c98c},{id:'B2',b:'B',t:'3+1 B2',x:15,z:-1.7,w:6.4,d:6.2,c:0x72c98c},{id:'B2-2',b:'B',t:'3+1 B2',x:22,z:-1.7,w:6.4,d:6.2,c:0x72c98c},{id:'B21',b:'B',t:'2+1 B1',x:22,z:5.2,w:6.4,d:4.7,c:0x65b8df},{id:'B1',b:'B',t:'3+1 B1',x:15,z:11.2,w:6.4,d:6.2,c:0x72c98c},{id:'B1-2',b:'B',t:'3+1 B1',x:22,z:11.2,w:6.4,d:6.2,c:0x72c98c}];
+const floorData={
+'199':[
+{id:'A27',b:'A',t:'Daire 27 · 3+1',x:-15,z:-13,w:7.0,d:5.8,c:0xd9a94f},
+{id:'A28',b:'A',t:'Daire 28 · 2+1',x:-7.5,z:-13,w:5.8,d:5.8,c:0x65b8df},
+{id:'A29',b:'A',t:'Daire 29 · 3+1',x:-1,z:-13,w:7.0,d:5.8,c:0xc77bc7},
+{id:'A30',b:'A',t:'Daire 30 · 3+1',x:6.5,z:-13,w:7.0,d:5.8,c:0x62c6bd},
+{id:'A26',b:'A',t:'Daire 26 · 3+1',x:-15,z:-6.2,w:7.0,d:5.8,c:0xe1d36b},
+{id:'A23',b:'A',t:'Daire 23 · 1+1',x:-7.5,z:-6.2,w:5.0,d:5.8,c:0x64b4e1},
+{id:'A22',b:'A',t:'Daire 22 · 3+1',x:-1,z:-6.2,w:7.0,d:5.8,c:0xd27bc5},
+{id:'A21',b:'A',t:'Daire 21 · 3+1',x:6.5,z:-6.2,w:7.0,d:5.8,c:0x72c98c},
+{id:'A25',b:'A',t:'Daire 25 · 3+1',x:-15,z:.8,w:7.0,d:5.8,c:0x72c98c},
+{id:'A24',b:'A',t:'Daire 24 · 3+1',x:-7.5,z:.8,w:7.0,d:5.8,c:0x72c98c},
+{id:'B39',b:'B',t:'Daire 39 · 3+1',x:18,z:-13,w:7.0,d:5.8,c:0x72c98c},
+{id:'B35',b:'B',t:'Daire 35 · 3+1',x:25.5,z:-13,w:7.0,d:5.8,c:0x65b8df},
+{id:'B36',b:'B',t:'Daire 36 · 2+1',x:25.5,z:-6.2,w:5.8,d:5.8,c:0xd9a94f},
+{id:'B38',b:'B',t:'Daire 38 · 3+1',x:18,z:.8,w:7.0,d:5.8,c:0xc77bc7},
+{id:'B37',b:'B',t:'Daire 37 · 3+1',x:25.5,z:.8,w:7.0,d:5.8,c:0x62c6bd}
+],
+'202':[
+{id:'A37',b:'A',t:'Daire 37 · 3+1',x:-15,z:-13,w:7.0,d:5.8,c:0xd9a94f},
+{id:'A38',b:'A',t:'Daire 38 · 2+1',x:-7.5,z:-13,w:5.8,d:5.8,c:0x65b8df},
+{id:'A39',b:'A',t:'Daire 39 · 3+1',x:-1,z:-13,w:7.0,d:5.8,c:0xc77bc7},
+{id:'A40',b:'A',t:'Daire 40 · 3+1',x:6.5,z:-13,w:7.0,d:5.8,c:0x62c6bd},
+{id:'A36',b:'A',t:'Daire 36 · 3+1',x:-15,z:-6.2,w:7.0,d:5.8,c:0xe1d36b},
+{id:'A33',b:'A',t:'Daire 33 · 1+1',x:-7.5,z:-6.2,w:5.0,d:5.8,c:0x64b4e1},
+{id:'A32',b:'A',t:'Daire 32 · 3+1',x:-1,z:-6.2,w:7.0,d:5.8,c:0xd27bc5},
+{id:'A31',b:'A',t:'Daire 31 · 3+1',x:6.5,z:-6.2,w:7.0,d:5.8,c:0x72c98c},
+{id:'A35',b:'A',t:'Daire 35 · 3+1',x:-15,z:.8,w:7.0,d:5.8,c:0x72c98c},
+{id:'A34',b:'A',t:'Daire 34 · 3+1',x:-7.5,z:.8,w:7.0,d:5.8,c:0x72c98c},
+{id:'B44',b:'B',t:'Daire 44 · 3+1',x:18,z:-13,w:7.0,d:5.8,c:0x72c98c},
+{id:'B40',b:'B',t:'Daire 40 · 3+1',x:25.5,z:-13,w:7.0,d:5.8,c:0x65b8df},
+{id:'B41',b:'B',t:'Daire 41 · 2+1',x:25.5,z:-6.2,w:5.8,d:5.8,c:0xd9a94f},
+{id:'B43',b:'B',t:'Daire 43 · 3+1',x:18,z:.8,w:7.0,d:5.8,c:0xc77bc7},
+{id:'B42',b:'B',t:'Daire 42 · 3+1',x:25.5,z:.8,w:7.0,d:5.8,c:0x62c6bd}
+]};
+let data=floorData['199'];
 const wallMat=new THREE.MeshStandardMaterial({color:0xe6e1d6,roughness:.85});
 function box(p,x,y,z,w,h,d,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y+h/2,z);o.castShadow=true;o.receiveShadow=true;p.add(o);return o}
 function furn(p,x,z,w,d,col){box(p,x,.13,z,w,.26,d,new THREE.MeshStandardMaterial({color:col,roughness:.85}))}
 function label(txt){const c=document.createElement('canvas');c.width=512;c.height=128;const q=c.getContext('2d');q.fillStyle='#111b1d';q.fillRect(0,0,512,128);q.strokeStyle='#c9a875';q.lineWidth=5;q.strokeRect(3,3,506,122);q.fillStyle='white';q.font='bold 46px Arial';q.textAlign='center';q.fillText(txt,256,82);const tex=new THREE.CanvasTexture(c),s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false}));s.scale.set(3.2,.8,1);return s}
 function build(a){const g=new THREE.Group();g.position.set(a.x,0,a.z);root.add(g);const base=box(g,0,0,0,a.w,.18,a.d,new THREE.MeshStandardMaterial({color:a.c}));base.userData.a=a;const t=.16,h=1.65;box(g,0,.18,-a.d/2,a.w,h,t,wallMat);box(g,0,.18,a.d/2,a.w,h,t,wallMat);box(g,-a.w/2,.18,0,t,h,a.d,wallMat);box(g,a.w/2,.18,0,t,h,a.d,wallMat);box(g,0,.18,0,t,h,a.d*.72,wallMat);box(g,-a.w*.12,.18,-a.d*.12,a.w*.48,h,t,wallMat);box(g,a.w*.18,.18,a.d*.2,a.w*.42,h,t,wallMat);furn(g,-a.w*.25,-a.d*.28,Math.min(2.1,a.w*.32),.85,0xb6a38b);furn(g,-a.w*.25,-a.d*.02,.75,.65,0x655d55);furn(g,a.w*.19,-a.d*.28,.95,.65,0x8a6849);furn(g,-a.w*.24,a.d*.25,1.25,1.65,0xe5dfd2);furn(g,a.w*.22,a.d*.28,1.2,1.55,0xd9d2c5);furn(g,a.w*.27,-a.d*.43,Math.min(1.7,a.w*.3),.38,0x777f7b);furn(g,a.w*.29,a.d*.42,.7,.48,0xe8ecea);const s=label(a.t);s.position.set(0,2.05,0);g.add(s);units.push({base,a,g})}
-data.forEach(build);
-function marker(txt,x,z){const s=label(txt);s.scale.set(5,1.1,1);s.position.set(x,3.2,z);root.add(s)}marker('A BLOK · 1–2',-5,-16);marker('B BLOK · 7–8',20,-7);
-const cm=new THREE.MeshStandardMaterial({color:0x5b6763});box(root,-1.8,0,1.4,2.3,.12,8,cm);box(root,12,0,5.8,2.4,.12,5,cm);
+function marker(txt,x,z){const s=label(txt);s.scale.set(5,1.1,1);s.position.set(x,3.2,z);root.add(s)}
+function rebuild(){
+ while(root.children.length)root.remove(root.children[0]);
+ units.length=0;data=floorData[document.querySelector('#floor').value];
+ data.forEach(build);
+ marker(document.querySelector('#floor').value==='199'?'A BLOK · 1. KAT':'A BLOK · 2. KAT',-5,-18);
+ marker(document.querySelector('#floor').value==='199'?'B BLOK · 7. KAT':'B BLOK · 8. KAT',22,-18);
+ const cm=new THREE.MeshStandardMaterial({color:0x5b6763});
+ box(root,-1.8,0,1.4,2.3,.12,8,cm);box(root,12,0,5.8,2.4,.12,5,cm);
+ const list=document.querySelector('#units');list.innerHTML='';
+ data.forEach(a=>{const b=document.createElement('button');b.textContent=a.b+' · '+a.t;b.onclick=()=>{choose(a);focus(a)};list.appendChild(b)});
+ document.querySelector('#block').value='all';
+}
+rebuild();
+document.querySelector('#floor').onchange=rebuild;
 let selected=null,walls=true,labels=true;const ray=new THREE.Raycaster(),mouse=new THREE.Vector2(),detail=document.querySelector('#detail');
 function choose(a){selected=a;document.querySelector('#dtitle').textContent=a.t+' · '+a.b+' Blok';document.querySelector('#ddesc').textContent='199.00–202.00 kotu. Oda bölmeleri ve mobilyalar konsept yerleşimdir.';detail.style.display='block'}
 function focus(a){controls.target.set(a.x,0,a.z);camera.position.set(a.x+8,9,a.z+9);controls.update()}
 canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect();mouse.x=(e.clientX-r.left)/r.width*2-1;mouse.y=-(e.clientY-r.top)/r.height*2+1;ray.setFromCamera(mouse,camera);const hits=ray.intersectObjects(units.map(u=>u.base));if(hits.length)choose(hits[0].object.userData.a)});
 document.querySelector('#focus').onclick=()=>selected&&focus(selected);
-data.forEach(a=>{const b=document.createElement('button');b.textContent=a.b+' · '+a.t;b.onclick=()=>{choose(a);focus(a)};document.querySelector('#units').appendChild(b)});
+
 document.querySelector('#block').onchange=e=>units.forEach(u=>u.g.visible=e.target.value==='all'||u.a.b===e.target.value);
 document.querySelector('#walls').onclick=e=>{walls=!walls;units.forEach(u=>u.g.children.forEach(o=>{if(o!==u.base&&o.geometry?.type==='BoxGeometry'&&o.position.y>.2)o.visible=walls}));e.target.textContent=walls?'Duvarları gizle':'Duvarları göster'};
 document.querySelector('#labels').onclick=e=>{labels=!labels;root.traverse(o=>{if(o.isSprite)o.visible=labels});e.target.textContent=labels?'Etiketleri gizle':'Etiketleri göster'};
