@@ -161,18 +161,20 @@ function addFloor(group,flat,isBalcony=false,block='A'){
  if(isBalcony){const pts=[];for(let i=0;i<flat.length;i+=2)pts.push(new THREE.Vector3(flat[i]/100,.20,-flat[i+1]/100));const outline=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),balconyOutlineMaterial);group.add(outline);}
 }
 function addRoomLabels(group,block){
- if(block!=='A')return;
- // Room-name anchors read from the 199–202 kotu architectural sheet (A Block 1–2. kat).
- const tags=[
-  ['SALON',-2435,-1011],['MUTFAK',2467,-833],['KORİDOR',-64,-630],
-  ['EBV. ODASI',539,-617],['KORİDOR',1889,-620],['ODA',249,-408],
-  ['ODA',2103,-410],['BANYO',-2243,436],['EBV. ODASI',-2720,148],
-  ['ODA',-2679,831],['ODA',-2667,1055],['SALON',-2645,1279],
-  ['SALON',-1509,1294]
- ];
- tags.forEach(([name,x,y])=>{
-  const tag=sprite(name, name.length>8?1.65:1.25,.34,'rgba(248,250,246,.88)','#9daaa5','#243234');
-  tag.position.set(x/100,.31,-y/100);group.add(tag);labelSprites.push(tag);
+ const source=block==='A'?[["EBV.ODASI",1791,512],["ODA",1892,516],["EBV.ODASI",1410,526],["ODA",1943,817],["HOLÜ",935,1212],["ODA",1025,1202],["HOLÜ",833,1212],["ODA",724,1203],["ODA",1028,1143],["BANYO",917,1144],["BANYO",817,1144],["ODA",721,1143],["ODA",1892,819],["EBV.ODASI",1799,823],["ODASI",1032,1058],["ODASI",967,1044],["BANYO",922,1040],["BALKON",1173,895],["BANYO",828,1040],["ODASI",721,1058],["ODASI",784,1044],["ODASI",787,984],["BALKON",1239,873],["BANYO",830,962],["ODASI",727,965],["BANYO",1872,712],["ODA",1470,817],["ODA",1406,817],["MUTFAK",1346,818],["BANYO",1784,712],["BANYO",820,894],["ODASI",1790,760],["EBV.ODASI",1062,805],["ODA",721,887],["ODASI",1549,763],["ODASI",1564,726],["ODA",721,829],["Ç.ODASI",823,802],["BANYO",1500,713],["MUTFAK",715,762],["SALON",1258,750],["BANYO",1038,746],["HOLÜ",830,745],["BANYO",1429,717],["HOLÜ",1344,729],["HOLÜ",1112,730],["BANYO",1864,628],["BALKON",666,701],["BANYO",1776,628],["HOLÜ",1958,617],["BANYO",1460,629],["BANYO",1341,635],["HOLÜ",1639,611],["HOLÜ",964,676],["ODASI",1411,626],["BANYO",1247,631],["BANYO",1540,618],["SALON",780,659],["BANYO",1049,624],["HOLÜ",1201,616],["BANYO",921,623],["HOLÜ",866,609],["ODASI",1782,580],["SALON",1696,553],["GİY.ODA",1040,576],["SALON",1136,566],["SALON",752,568],["EBV.ODASI",1317,532],["ODA",1943,518],["MUTFAK",1621,512],["ODA",1560,512],["ODA",1493,512],["ODA",1262,514],["MUTFAK",1196,514],["ODASI",1021,514],["ODA",952,514],["BALKON",1717,466],["ODA",888,514],["MUTFAK",821,514],["BALKON",1136,466],["BALKON",716,486]]:[["E.ODASI",2368,1289],["E.BANYO",2469,1324],["BANYO",2467,1724],["ODA",2373,1728],["ODA",2373,1784],["HOLÜ",2482,1800],["E.ODASI",2368,1660],["E.BANYO",2469,1626],["ODASI",2441,1609],["BANYO",2467,1228],["ODA",2373,1223],["ODASI",2442,1306],["ODA",2373,1166],["HOLÜ",2482,1149],["SALON",2375,1094],["MUTFAK",2476,1074],["BALKON",2451,996]];
+ source.forEach(([name,px,py])=>{
+  let x,y;
+  if(block==='A'){
+   x=(-2913+(px-590)/(1960-590)*5826)/100;
+   y=(1812-(py-400)/(1250-400)*3624)/100;
+  }else{
+   // B Blok plan paftada dikey yerleştiği için koordinat eksenleri 90° döndürülür.
+   x=(4037-(py-900)/(1800-900)*8074)/100;
+   y=(2971-(px-2090)/(2500-2090)*5942)/100;
+  }
+  const width=name.length>7?1.15:name.length>4?.88:.62;
+  const tag=sprite(name,width,.25,'rgba(255,255,255,.94)','#aab7b3','#182729');
+  tag.position.set(x,.34,-y);group.add(tag);labelSprites.push(tag);
  });
 }
 function addWalls(group,block,g){
