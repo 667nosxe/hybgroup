@@ -143,11 +143,37 @@ function boxMesh(group,x,y,z,w,h,d,material){
  const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
  mesh.position.set(x,y+h/2,z);mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh);return mesh;
 }
-function addFloor(group,flat,isBalcony=false){
+const roomMats={};
+function roomMaterial(block,x,y){
+ if(block!=='A')return floorMaterial;
+ // Pastel fills follow the apartment color zones in the approved 199–202 architectural floor plan.
+ let color;
+ if(y< -450) color=x< -1500?0xf1d79a:x< -250?0xb8d9ef:x<1450?0xe7c0e6:0xbde4e4;
+ else color=x< -1500?0xf2e9b8:x< -350?0xc8e6c8:x<1250?0xd2edc9:0xc3e8ce;
+ if(!roomMats[color])roomMats[color]=new THREE.MeshStandardMaterial({color,roughness:.92,side:THREE.DoubleSide});
+ return roomMats[color];
+}
+function addFloor(group,flat,isBalcony=false,block='A'){
  if(flat.length<6)return;
+ let x=0,y=0,n=flat.length/2;for(let i=0;i<flat.length;i+=2){x+=flat[i];y+=flat[i+1];}x/=n;y/=n;
  const geo=new THREE.ShapeGeometry(flatShape(flat),1);geo.rotateX(-Math.PI/2);
- const mesh=new THREE.Mesh(geo,isBalcony?balconyMaterial:floorMaterial);mesh.position.y=.015;mesh.receiveShadow=true;group.add(mesh);
+ const mesh=new THREE.Mesh(geo,isBalcony?balconyMaterial:roomMaterial(block,x,y));mesh.position.y=.025;mesh.receiveShadow=true;group.add(mesh);
  if(isBalcony){const pts=[];for(let i=0;i<flat.length;i+=2)pts.push(new THREE.Vector3(flat[i]/100,.20,-flat[i+1]/100));const outline=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),balconyOutlineMaterial);group.add(outline);}
+}
+function addRoomLabels(group,block){
+ if(block!=='A')return;
+ // Room-name anchors read from the 199–202 kotu architectural sheet (A Block 1–2. kat).
+ const tags=[
+  ['SALON',-2435,-1011],['MUTFAK',2467,-833],['KORİDOR',-64,-630],
+  ['EBV. ODASI',539,-617],['KORİDOR',1889,-620],['ODA',249,-408],
+  ['ODA',2103,-410],['BANYO',-2243,436],['EBV. ODASI',-2720,148],
+  ['ODA',-2679,831],['ODA',-2667,1055],['SALON',-2645,1279],
+  ['SALON',-1509,1294]
+ ];
+ tags.forEach(([name,x,y])=>{
+  const tag=sprite(name, name.length>8?1.65:1.25,.34,'rgba(248,250,246,.88)','#9daaa5','#243234');
+  tag.position.set(x/100,.31,-y/100);group.add(tag);labelSprites.push(tag);
+ });
 }
 function addWalls(group,block,g){
  const arr=g.w.filter(w=>Math.hypot(w[2]-w[0],w[3]-w[1])>=8);
@@ -185,7 +211,7 @@ function addStairs(group,block,g){
 function geometryBounds(g){const pts=[];g.p.forEach(poly=>{for(let i=0;i<poly.length;i+=2)pts.push([poly[i]/100,poly[i+1]/100]);});return {minX:Math.min(...pts.map(p=>p[0])),maxX:Math.max(...pts.map(p=>p[0])),minY:Math.min(...pts.map(p=>p[1])),maxY:Math.max(...pts.map(p=>p[1]))};}
 function addBlock(block,key){
  const g=GEOM[key],group=new THREE.Group();group.position.x=offsets[block];root.add(group);buildingGroups[block]=group;
- const balconySet=new Set(g.balconyIndices||[]);g.p.forEach((poly,i)=>addFloor(group,poly,balconySet.has(i)));addWalls(group,block,g);addElevators(group,block,g);addStairs(group,block,g);
+ const balconySet=new Set(g.balconyIndices||[]);g.p.forEach((poly,i)=>addFloor(group,poly,balconySet.has(i),block));addWalls(group,block,g);addElevators(group,block,g);addStairs(group,block,g);addRoomLabels(group,block);
  const b=geometryBounds(g),tag=sprite(block+' BLOK',4.5,.9);tag.position.set((b.minX+b.maxX)/2,3.35,-(b.minY+b.maxY)/2);group.add(tag);labelSprites.push(tag);
 }
 function clearScene(){
