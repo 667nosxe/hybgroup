@@ -911,6 +911,14 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
 .customer-detail-fields b{overflow-wrap:anywhere}
 @media(max-width:760px){.customer-status-modal,.apartment-customer-detail{width:100%;max-width:none;max-height:calc(100dvh - 24px);margin:0 auto;overflow-y:auto}.customer-status-modal label{font-size:13px}.customer-status-modal input,.customer-status-modal textarea{font-size:16px}}
 
+
+/* Separate portfolio tabs for residential units and commercial shops. */
+.inventory-tabs{display:flex;gap:8px;margin:0 0 14px;padding:5px;background:#172322;border:1px solid rgba(198,169,107,.22);border-radius:12px;width:max-content;max-width:100%}
+.inventory-tabs button{display:flex;align-items:center;gap:9px;border:1px solid transparent;border-radius:8px;padding:10px 16px;background:transparent;color:#cbd3cd;font:inherit;font-weight:700;cursor:pointer}
+.inventory-tabs button span{font-size:11px;padding:2px 7px;border-radius:20px;background:rgba(255,255,255,.08);color:#e8d5a8}
+.inventory-tabs button.active{background:#263633;border-color:#c6a96b;color:#f0dfb8}
+@media(max-width:760px){.inventory-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}.inventory-tabs button{justify-content:center;padding:11px 8px}}
+
 /* Compact inventory filters: block and status stay side by side. */
 .inventory-toolbar{display:grid!important;grid-template-columns:minmax(180px,1fr) repeat(3,minmax(145px,190px)) auto;gap:9px!important;align-items:center}
 .inventory-toolbar .inventory-search{width:100%;min-width:0;grid-column:auto}
