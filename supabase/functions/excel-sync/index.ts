@@ -93,7 +93,7 @@ Deno.serve(async (req: Request) => {
         extra_premium:extraPremium,\n        terrace_area:terraceArea, terrace_factor:terraceFactor, terrace_price:terracePrice,
       };
     });
-    const invalid=rows.find(r=>!/^([AB])-\d{3}$/.test(r.code)||!["A Blok","B Blok"].includes(r.block??"")||!r.unit_no||!allowedStatuses.has(r.status??""));
+    const invalid=rows.find(r=>!/^([AB])-(\d{3}|KAPICI)$/.test(r.code)||!["A Blok","B Blok"].includes(r.block??"")||!r.unit_no||!allowedStatuses.has(r.status??""));
     if(invalid) return json({error:`Invalid code, block, unit number or status at ${invalid.code||"unknown"}. No rows changed.`},422);
     if(new Set(rows.map(r=>r.code)).size!==rows.length) return json({error:"Duplicate apartment codes. No rows changed."},422);
     const {data,error}=await supabase.from("apartments").upsert(rows,{onConflict:"code"}).select("code");
