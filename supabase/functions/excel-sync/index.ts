@@ -69,7 +69,10 @@ Deno.serve(async (req: Request) => {
       const floorStepPremium=num(settings["C5"]?.v)??0.002;
       const floorPremium=num(r[16])??(elevation===null?0:Math.max(0,(elevation-referenceElevation)/3*floorStepPremium));
       const frontageFactor=num(r[18])??0, viewFactor=num(r[20])??0;
-      const gardenPremium=num(r[29])??0;\n      const terraceArea=num(r[30]);\n      const terraceFactor=num(r[31]);\n      const terracePrice=num(r[32])??(terraceArea===null||terraceFactor===null?0:Math.round(terraceArea*basePrice*terraceFactor*100)/100);
+      const gardenPremium=num(r[29])??0;
+      const terraceArea=num(r[30]);
+      const terraceFactor=num(r[31]);
+      const terracePrice=num(r[32])??(terraceArea===null||terraceFactor===null?0:Math.round(terraceArea*basePrice*terraceFactor*100)/100);
       const featurePremium=(sunMap.get(sun??"")??0)+(roadMap.get(road??"")??0)+(privacyMap.get(privacy??"")??0)+(balconyMap.get(balcony??"")??0);
       const extraPremium=num(r[28]) ?? (featurePremium+gardenPremium);
       const deposit=num(r[11])??0;
@@ -90,7 +93,8 @@ Deno.serve(async (req: Request) => {
         frontage_selection:txt(r[17],120), frontage_factor:frontageFactor,
         view_type:txt(r[19],120), view_factor:viewFactor, elevation_m:elevation,
         sun_orientation:sun, road_noise:road, privacy_level:privacy, balcony_terrace:balcony,
-        extra_premium:extraPremium,\n        terrace_area:terraceArea, terrace_factor:terraceFactor, terrace_price:terracePrice,
+        extra_premium:extraPremium,
+        terrace_area:terraceArea, terrace_factor:terraceFactor, terrace_price:terracePrice,
       };
     });
     const invalid=rows.find(r=>!/^([AB])-(\d{3}|KAPICI)$/.test(r.code)||!["A Blok","B Blok"].includes(r.block??"")||!r.unit_no||!allowedStatuses.has(r.status??""));
