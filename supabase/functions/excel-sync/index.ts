@@ -57,9 +57,9 @@ Deno.serve(async (req: Request) => {
     if(basePrice===null||basePrice<=0) return json({error:"Şerefiye Ayarları!B3 base price is invalid."},422);
     const sunMap=lookup(settings,11,12,5,12), roadMap=lookup(settings,14,15,5,9);
     const privacyMap=lookup(settings,17,18,5,7), balconyMap=lookup(settings,20,21,5,8);
-    const matrix=XLSX.utils.sheet_to_json<unknown[]>(sheet,{header:1,range:"A3:AD158",defval:null,raw:true});
+    const matrix=XLSX.utils.sheet_to_json<unknown[]>(sheet,{header:1,range:"A3:AD160",defval:null,raw:true});
     const dataRows=matrix.slice(1).filter(r=>r&&txt(r[0],20));
-    if(dataRows.length!==155) return json({error:`Expected 155 apartment rows; found ${dataRows.length}. No rows changed.`},422);
+    if(dataRows.length!==157) return json({error:`Expected 157 apartment rows; found ${dataRows.length}. No rows changed.`},422);
     const rows=dataRows.map(r=>{
       const code=String(r[0]??"").trim().toUpperCase();
       const floor=txt(r[2],80), status=txt(r[8],40);
@@ -84,31 +84,15 @@ Deno.serve(async (req: Request) => {
         extra_premium:extraPremium,
       };
     });
-    const caretakerSheet=wb.Sheets["Kapıcı Daireleri"];
-    const caretakerMatrix=caretakerSheet?XLSX.utils.sheet_to_json<unknown[]>(caretakerSheet,{header:1,range:"A2:G4",defval:null,raw:true}):[];
-    const caretakerRows=caretakerMatrix.slice(1).filter(r=>txt(r[0],40)==="A Blok"&&txt(r[2],80)==="Kapıcı Dairesi").map(r=>{
-      const garden=num(r[6])??0;
-      const caretakerFloor=txt(r[1],80);
-      return {
-        code:"A-KAPICI", block:"A Blok", floor:caretakerFloor, unit_no:"Kapıcı",
-        unit_type:"Kapıcı Dairesi", gross_area:num(r[3]), net_area:num(r[4]),
-        status:"Toprak Sahibi", owner_name:null, workbook_note:txt(r[5],1000),
-        base_unit_price:basePrice, sale_price:null, deposit_amount:0, remaining_balance:null,
-        floor_group:floorGroup(caretakerFloor), floor_premium:0, frontage_selection:null,
-        frontage_factor:0, view_type:null, view_factor:0, elevation_m:null,
-        sun_orientation:null, road_noise:null, privacy_level:null, balcony_terrace:null,
-        extra_premium:garden,
-      };
-    });
     const invalid=rows.find(r=>!/^([AB])-\d{3}$/.test(r.code)||!["A Blok","B Blok"].includes(r.block??"")||!r.unit_no||!allowedStatuses.has(r.status??""));
     if(invalid) return json({error:`Invalid code, block, unit number or status at ${invalid.code||"unknown"}. No rows changed.`},422);
     if(new Set(rows.map(r=>r.code)).size!==rows.length) return json({error:"Duplicate apartment codes. No rows changed."},422);
-    const {data,error}=await supabase.from("apartments").upsert([...rows,...caretakerRows],{onConflict:"code"}).select("code");
+    const {data,error}=await supabase.from("apartments").upsert(rows,{onConflict:"code"}).select("code");
     if(error) throw error;
     const count=data?.length??0;
     await supabase.from("excel_sync_runs").insert({
       rows_received:rows.length,rows_upserted:count,status:"success",
-      message:"Full Daireler A:AD sync with garden premiums and A Block caretaker unit from Kapıcı Daireleri sheet."
+      message:"Full Daireler A:AD sync including both saleable caretaker apartments."
     });
     return json({success:true,rows_received:rows.length,rows_upserted:count,synced_fields:Object.keys(rows[0]??{}).filter(k=>k!=="code")});
   } catch(e) {
