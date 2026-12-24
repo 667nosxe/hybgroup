@@ -912,6 +912,8 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
 @media(max-width:760px){.customer-status-modal,.apartment-customer-detail{width:100%;max-width:none;max-height:calc(100dvh - 24px);margin:0 auto;overflow-y:auto}.customer-status-modal label{font-size:13px}.customer-status-modal input,.customer-status-modal textarea{font-size:16px}}
 
 
+
+.terrace-label{display:block;margin-top:4px;color:#d9bd82;font-size:10px;font-weight:700;letter-spacing:.02em}
 /* Separate portfolio tabs for residential units and commercial shops. */
 .inventory-tabs{display:flex;gap:8px;margin:0 0 14px;padding:5px;background:#172322;border:1px solid rgba(198,169,107,.22);border-radius:12px;width:max-content;max-width:100%}
 .inventory-tabs button{display:flex;align-items:center;gap:9px;border:1px solid transparent;border-radius:8px;padding:10px 16px;background:transparent;color:#cbd3cd;font:inherit;font-weight:700;cursor:pointer}
