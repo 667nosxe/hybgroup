@@ -1106,3 +1106,12 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
  .sidebar .sidebar-bottom{flex-shrink:0}
  .sidebar .sidebar-bottom{margin-top:20px}
 }
+
+/* Profile photo controls in the account area of the sidebar. */
+.sidebar-avatar-upload{position:relative;display:block;flex:0 0 42px;width:42px;height:42px;border-radius:50%;cursor:pointer}
+.sidebar-avatar-upload input,.avatar-change-link input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.sidebar-avatar-upload .avatar{width:42px;height:42px;font-size:17px}
+.sidebar-avatar-upload .avatar-image{display:block;width:42px;height:42px;object-fit:cover;border-radius:50%;border:1px solid #c7a56a}
+.sidebar-avatar-upload>i{position:absolute;right:-2px;bottom:-2px;width:17px;height:17px;display:grid;place-items:center;border-radius:50%;background:#c7a56a;color:#17191d;font-size:10px;font-style:normal;border:2px solid #15191f}
+.avatar-change-link{display:inline-block;margin-top:4px;color:#dfc18d;font-size:10px;cursor:pointer}
+.avatar-change-link:hover{text-decoration:underline}
