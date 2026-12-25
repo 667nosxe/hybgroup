@@ -1087,3 +1087,22 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
  .crm-mobile-actions .whatsapp-link{padding:8px 10px;background:#1d7650;color:#fff;border:1px solid #2b9367}
  .crm-mobile-actions .crm-mobile-detail{width:100%}
 }
+
+/* Mobile sidebar: allow the full navigation and account actions to scroll. */
+@media(max-width:760px){
+ .sidebar{
+  height:100vh;
+  height:100dvh;
+  max-height:100vh;
+  max-height:100dvh;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior-y:contain;
+  -webkit-overflow-scrolling:touch;
+  box-sizing:border-box;
+  padding-bottom:calc(22px + env(safe-area-inset-bottom));
+ }
+ .sidebar .side-nav,
+ .sidebar .sidebar-bottom{flex-shrink:0}
+ .sidebar .sidebar-bottom{margin-top:20px}
+}
