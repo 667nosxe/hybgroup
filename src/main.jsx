@@ -107,21 +107,6 @@ function App(){
  const shown=useMemo(()=>{const rows=items.filter(x=>ownerMode?x.status==='Toprak Sahibi':x.status!=='Toprak Sahibi').filter(x=>ownerMode||(inventoryTab==='shops'?x.unit_type==='Dükkan':x.unit_type!=='Dükkan')).filter(x=>!query||[x.code,x.block,x.unit_no,x.unit_type,x.floor,x.owner_name].join(' ').toLocaleLowerCase('tr').includes(query.toLocaleLowerCase('tr'))).filter(x=>ownerMode||!filter||x.status===filter).filter(x=>!block||x.block===block);if(priceSort)rows.sort((a,b)=>priceSort==='high'?Number(b.sale_price||0)-Number(a.sale_price||0):Number(a.sale_price||0)-Number(b.sale_price||0));return rows},[items,ownerMode,inventoryTab,query,filter,block,priceSort]);
  const pending=requests.filter(r=>r.request_status==='pending');
  async function login(e){e.preventDefault();setError('');const {error}=await supabase.auth.signInWithPassword({email,password});if(error)setError(error.message)}
- async function uploadAvatar(e){
-  const file=e.target.files?.[0];e.target.value='';
-  if(!file||!session)return;
-  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){setError('Profil fotoğrafı JPG, PNG veya WEBP olmalı.');return}
-  if(file.size>5*1024*1024){setError('Profil fotoğrafı en fazla 5 MB olabilir.');return}
-  setError('');
-  const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
-  const path=session.user.id+'/'+Date.now()+'.'+ext;
-  const up=await supabase.storage.from('avatars').upload(path,file,{contentType:file.type,cacheControl:'3600'});
-  if(up.error){setError('Fotoğraf yüklenemedi: '+up.error.message);return}
-  const {data}=supabase.storage.from('avatars').getPublicUrl(path);
-  const saved=await supabase.from('profiles').update({avatar_url:data.publicUrl}).eq('id',session.user.id);
-  if(saved.error){setError('Fotoğraf kaydedilemedi: '+saved.error.message);return}
-  setProfile(prev=>({...prev,avatar_url:data.publicUrl}));
- }
  async function submitRequest(e){
   e.preventDefault();if(!selected)return;
   setError('');
@@ -243,7 +228,7 @@ function App(){
    <button className={activePage==='reports'?'active':''} onClick={()=>{setActivePage('reports');setMobileMenuOpen(false)}}><span>▤</span> Raporlar</button>
    {admin&&<button className={activePage==='history'?'active':''} onClick={()=>{setActivePage('history');setMobileMenuOpen(false)}}><span>◷</span> İşlem Geçmişi</button>}
   </nav>
-  <div className="sidebar-bottom"><div className="sidebar-user"><label className="sidebar-avatar-upload" title="Profil fotoğrafını değiştir"><input type="file" accept="image/jpeg,image/png,image/webp" onChange={uploadAvatar}/>{profile?.avatar_url?<img className="avatar-image" src={profile.avatar_url} alt="Profil fotoğrafı"/>:<span className="avatar">{(profile?.full_name||'H').slice(0,1).toLocaleUpperCase('tr')}</span>}<i>✎</i></label><div><b>{profile?.full_name||session.user.email}</b><small>{admin?'Yönetici':'Danışman'}</small><label className="avatar-change-link">Fotoğrafı değiştir<input type="file" accept="image/jpeg,image/png,image/webp" onChange={uploadAvatar}/></label></div></div><button className="sidebar-logout" onClick={()=>supabase.auth.signOut()}>Çıkış yap ↗</button></div>
+  <div className="sidebar-bottom"><div className="sidebar-user">{profile?.avatar_url?<img className="avatar-image" src={profile.avatar_url} alt="Profil fotoğrafı"/>:<div className="avatar">{(profile?.full_name||'H').slice(0,1).toLocaleUpperCase('tr')}</div>}<div><b>{profile?.full_name||session.user.email}</b><small>{admin?'Yönetici':'Danışman'}</small></div></div><button className="sidebar-logout" onClick={()=>supabase.auth.signOut()}>Çıkış yap ↗</button></div>
  </aside>
  <div className="workspace">
   <header className="topbar"><button type="button" className="mobile-menu-toggle" onClick={()=>setMobileMenuOpen(v=>!v)} aria-label="Menüyü aç veya kapat">☰</button><div><div className="eyebrow">HYB GROUP · PENDİK 4091 ADA 3 PARSEL</div><b>{({overview:'Genel Bakış',inventory:'Daire Envanteri',customers:'Müşteri Yönetimi',requests:'Durum Talepleri',pricing:'Fiyatlandırma',performance:'Satış Performansı',premiumAudit:'Şerefiye Denetimi',reports:'Raporlar',history:'İşlem Geçmişi',floorplan:'Kat Planı','3dmodel':'3D Kat Modeli'})[activePage]}</b></div><div className="topbar-user">{profile?.full_name||session.user.email} <span>· {admin?'Yönetici':'Danışman'}</span></div></header>
