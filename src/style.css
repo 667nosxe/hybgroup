@@ -1113,3 +1113,23 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
  .sidebar .sidebar-user{display:flex;align-items:center;gap:10px}
  .sidebar .sidebar-user img.avatar-image{width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important;min-height:38px!important;max-height:38px!important;border-radius:50%!important;object-fit:cover!important}
 }
+
+
+/* Desktop and laptop sidebar: keep every navigation item reachable by scrolling. */
+.sidebar{
+  height:100vh;
+  height:100dvh;
+  max-height:100vh;
+  max-height:100dvh;
+  overflow-y:auto;
+  overflow-x:hidden;
+  box-sizing:border-box;
+  overscroll-behavior-y:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#59645f #15191f;
+}
+.sidebar .sidebar-brand,
+.sidebar .sidebar-caption,
+.sidebar .side-nav,
+.sidebar .sidebar-bottom{flex-shrink:0}
+.sidebar .side-nav{min-height:min-content}
