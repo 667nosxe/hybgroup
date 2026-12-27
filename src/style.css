@@ -1183,3 +1183,26 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
     overflow-y:auto!important;
   }
 }
+
+
+/* Premium audit search and explanation readability */
+.premium-search{
+  width:min(280px,100%);
+  min-width:190px;
+  padding:11px 13px;
+  border:1px solid rgba(190,157,91,.45);
+  border-radius:10px;
+  background:#151d1d;
+  color:#f4f0e6;
+  outline:none;
+}
+.premium-search:focus{border-color:#c9a968;box-shadow:0 0 0 2px rgba(201,169,104,.16)}
+.premium-search::placeholder{color:#a6aaa5}
+.premium-reason{
+  max-width:260px;
+  margin-top:5px;
+  color:#aeb8b1;
+  font-size:11px;
+  line-height:1.45;
+  white-space:normal;
+}
