@@ -902,6 +902,28 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
 .apartment-cell[role="button"]{cursor:pointer}
 .apartment-cell[role="button"]:hover b{text-decoration:underline;text-decoration-color:#c7a56a}
 .customer-status-modal,.apartment-customer-detail{max-height:min(88vh,850px);overflow-y:auto}
+.apartment-customer-detail{
+ width:min(96vw,1600px);
+ max-width:none;
+ height:94vh;
+ max-height:94vh;
+ display:flex;
+ flex-direction:column;
+ overflow:hidden;
+ padding:clamp(16px,2vw,30px);
+}
+.apartment-customer-detail>.section-title{flex:0 0 auto}
+.apartment-customer-detail>.section-title h2{font-size:clamp(22px,2vw,32px)}
+.apartment-customer-detail>div{min-height:0;flex:1 1 auto;display:flex;flex-direction:column}
+.apartment-customer-detail>div>div:first-child{flex:0 0 auto}
+.apartment-customer-detail>div>div:nth-child(2){min-height:0}
+.apartment-customer-detail>div>div:has(>img){flex:1 1 auto;min-height:0;height:auto!important}
+.apartment-customer-detail>div>div:has(>.detail-grid){overflow:auto}
+.apartment-customer-detail>div>div>p{flex:0 0 auto}
+@media(max-width:760px){
+ .apartment-customer-detail{width:calc(100vw - 16px);height:calc(100dvh - 16px);max-height:calc(100dvh - 16px);padding:14px}
+ .apartment-customer-detail>div>div:has(>img){min-height:42vh}
+}
 .customer-status-modal label{display:block;margin:12px 0;color:var(--text,#e9ecef);font-size:13px;font-weight:700}
 .customer-status-modal input,.customer-status-modal textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;border:1px solid #3b4846;border-radius:9px;background:#141d1c;color:#f2f0e9;padding:12px;font:inherit}
 .customer-status-modal textarea{min-height:84px;resize:vertical}
