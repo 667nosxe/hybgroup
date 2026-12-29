@@ -920,6 +920,28 @@ pre{background:#141c1d;color:#e1e5dc;padding:12px;border-radius:8px;overflow:aut
 .apartment-customer-detail>div>div:has(>img){flex:1 1 auto;min-height:0;height:auto!important}
 .apartment-customer-detail>div>div:has(>.detail-grid){overflow:auto}
 .apartment-customer-detail>div>div>p{flex:0 0 auto}
+.apartment-customer-detail .a21-info-panel{
+ width:min(100%,1120px);
+ max-width:1120px;
+ align-self:center;
+ flex:1 1 auto;
+ min-height:0;
+ overflow:auto;
+ padding:0 clamp(8px,2vw,24px) 18px;
+ box-sizing:border-box;
+}
+.apartment-customer-detail .a21-info-panel .detail-grid{gap:8px;margin:10px 0 14px}
+.apartment-customer-detail .a21-info-panel .detail-grid>div{padding:9px 11px;gap:3px}
+.apartment-customer-detail .a21-info-panel .detail-grid small{font-size:9px}
+.apartment-customer-detail .a21-info-panel .detail-grid b{font-size:14px;line-height:1.35}
+.apartment-customer-detail .a21-info-panel h3{font-size:18px;margin:16px 0 8px}
+.apartment-customer-detail .a21-info-panel p{font-size:12px;line-height:1.5}
+@media(max-width:760px){
+ .apartment-customer-detail .a21-info-panel{padding:0 2px 12px}
+ .apartment-customer-detail .a21-info-panel .detail-grid>div{padding:8px}
+ .apartment-customer-detail .a21-info-panel .detail-grid b{font-size:13px}
+ .apartment-customer-detail .a21-info-panel h3{font-size:16px}
+}
 @media(max-width:760px){
  .apartment-customer-detail{width:calc(100vw - 16px);height:calc(100dvh - 16px);max-height:calc(100dvh - 16px);padding:14px}
  .apartment-customer-detail>div>div:has(>img){min-height:42vh}
