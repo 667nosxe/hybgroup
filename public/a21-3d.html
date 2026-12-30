@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HYB GROUP · A21 3D Daire Modeli</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#101719;color:#f4f0e7;font-family:Inter,Arial,sans-serif}
+.viewer{height:100%;min-height:520px;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 42%,#293735 0,#172321 48%,#101719 100%)}
+header{padding:18px 22px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:11px;letter-spacing:.2em;color:#c8ad78;font-weight:700}.heading{font-size:18px;font-weight:650;margin-top:5px}.sub{font-size:12px;color:#aab6ae;margin-top:4px}
+model-viewer{display:block;flex:1;width:100%;min-height:400px;--poster-color:transparent;--progress-bar-color:#c9aa72;--progress-mask:transparent}
+.controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:12px 16px 18px}
+button{background:#273532;border:1px solid #65746a;color:#f2ecdf;border-radius:999px;padding:10px 16px;font-size:12px;cursor:pointer}
+button:hover{background:#394a44}.hint{text-align:center;color:#8f9d95;font-size:11px;padding:0 12px 10px}
+#error{display:none;text-align:center;color:#f2c6a9;font-size:12px;padding:8px}
+</style></head>
+<body><main class="viewer">
+<header><div><div class="brand">HYB GROUP · PENDİK 4091 ADA 3 PARSEL</div><div class="heading">A21 · 3D Daire Modeli</div><div class="sub">Modeli fareyle döndür, yakınlaştır ve farklı açılardan incele.</div></div></header>
+<model-viewer id="model" src="https://api.onedrive.com/v1.0/shares/u!aHR0cHM6Ly8xZHJ2Lm1zL3UvYy9iNzczZjIyYTY3YzA5M2UzL0lRQjN6ZGZ3WUJxaVRxem1FRmFhR3VrYkFlVEhxNHYzSHpEU0NMWFZYQ1pTdGI0/root/content" alt="A21 dairesinin 3 boyutlu modeli" camera-controls touch-action="pan-y" interaction-prompt="auto" shadow-intensity="1" exposure="1" environment-image="neutral" camera-orbit="35deg 65deg 2.7m" min-camera-orbit="auto 5deg auto" max-camera-orbit="auto 175deg auto" auto-rotate-delay="2500">
+</model-viewer><div id="error">3D model yüklenemedi. OneDrive bağlantısı veya tarayıcı erişimi kontrol edilmeli.</div>
+<div class="controls"><button onclick="document.getElementById('model').cameraOrbit='35deg 65deg 2.7m'">Başlangıç açısı</button><button onclick="document.getElementById('model').resetTurntableRotation()">Görünümü sıfırla</button><button onclick="document.getElementById('model').toggleAttribute('auto-rotate')">Otomatik döndür</button></div>
+<div class="hint">Mobilde tek parmakla döndür, iki parmakla yakınlaştır.</div></main>
+<script>const m=document.getElementById('model');m.addEventListener('error',()=>document.getElementById('error').style.display='block');</script>
+</body></html>
